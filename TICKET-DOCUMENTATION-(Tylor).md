@@ -32,3 +32,19 @@ filesystem:
 What did systemd create, and why?
 
 ## Task B: Creating a Production-Style Service
+
+<img width="502" height="397" alt="image" src="https://github.com/user-attachments/assets/1bcfaf97-5ba1-4fb3-9e78-90e8cf8be9b9" />
+
+<img width="622" height="165" alt="image" src="https://github.com/user-attachments/assets/21f6b218-ea01-44f2-a4c9-08b2b6fd929d" />
+
+<img width="621" height="130" alt="image" src="https://github.com/user-attachments/assets/893a2ade-6d0f-447a-ade2-a365f1b90d2a" />
+
+<img width="510" height="123" alt="image" src="https://github.com/user-attachments/assets/8db6636e-361b-4ca7-a1e3-885b2d459672" />
+
+<img width="512" height="564" alt="image" src="https://github.com/user-attachments/assets/f71c0904-8d20-4021-8f41-e7e0796af7db" />
+
+<img width="910" height="462" alt="image" src="https://github.com/user-attachments/assets/059a8174-25a2-4822-b4ec-ca796a4cced0" />
+
+Paste the output of systemctl status diskmon.service here. Identify the following
+fields in the output: Loaded, Active, Main PID, CGroup, and the most recent log
+lines.
