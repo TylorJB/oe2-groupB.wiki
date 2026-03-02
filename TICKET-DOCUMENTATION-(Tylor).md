@@ -13,3 +13,22 @@ Tylor's ticket documentation
 (c) Main PID — what is the process ID of hello.sh?
 (d) The log lines at the bottom — what do they show?
 
+
+<img width="737" height="230" alt="image" src="https://github.com/user-attachments/assets/4a78e736-23ab-4b7e-8d9b-f3f2ab1490ac" />
+
+(a) What does the SyslogIdentifier= directive in your unit file do? Try changing it
+to MyFirstService, reloading, and restarting. What changes in the journal output?
+(b) Where is the output of echo in hello.sh being sent? Why does it appear in the
+journal even though you did not configure any log file?
+
+<img width="791" height="330" alt="image" src="https://github.com/user-attachments/assets/275c9f54-c381-40d6-bec9-686003132935" />
+<img width="683" height="50" alt="image" src="https://github.com/user-attachments/assets/cb802133-6d45-413a-b418-7393468004c6" />
+
+(a) What is the difference between systemctl start and systemctl enable? Can a
+service be started but not enabled? Can it be enabled but not currently started? Give
+an example of when each situation would occur in practice.
+(b) After running systemctl enable hello.service, check what changed on the
+filesystem:
+What did systemd create, and why?
+
+## Task B: Creating a Production-Style Service
