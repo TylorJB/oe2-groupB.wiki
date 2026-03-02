@@ -48,3 +48,46 @@ What did systemd create, and why?
 Paste the output of systemctl status diskmon.service here. Identify the following
 fields in the output: Loaded, Active, Main PID, CGroup, and the most recent log
 lines.
+
+<img width="942" height="382" alt="image" src="https://github.com/user-attachments/assets/97ae90ec-b947-4f3f-b97c-d54506cd73dd" />
+
+(a) How long did it take for systemd to restart the service after the kill?
+(b) What would happen if you changed Restart=on-failure to Restart=always?
+When would each be the better choice?
+(c) What is the purpose of RestartSec=10s? Why not set it to 0?
+
+
+<img width="919" height="709" alt="image" src="https://github.com/user-attachments/assets/7e85f13c-6770-441d-a688-baa86abf9b5e" />
+
+<img width="916" height="246" alt="image" src="https://github.com/user-attachments/assets/c9f900fa-4b84-4870-9ceb-1dd4f3346954" />
+
+
+<img width="640" height="46" alt="image" src="https://github.com/user-attachments/assets/e44df194-535f-4527-95fd-5ddd963be968" />
+
+<img width="919" height="663" alt="image" src="https://github.com/user-attachments/assets/b780869b-87b4-4978-bea1-19f6dda65743" />
+
+<img width="816" height="453" alt="image" src="https://github.com/user-attachments/assets/a5373eca-1388-4f4a-80c6-c0d37380c3c7" />
+
+
+<img width="664" height="68" alt="image" src="https://github.com/user-attachments/assets/3148662c-29ce-45a4-84ae-7a2afd35b15b" />
+
+
+<img width="463" height="54" alt="image" src="https://github.com/user-attachments/assets/9e95d375-e37e-4b7f-893f-957381566a24" />
+
+(a) How many error-level entries occurred in the last hour on your server? What services
+generated them?
+(b) Examine the JSON output for one diskmon entry. List five metadata fields besides
+the message text that the journal captures automatically.
+(c) How many boots does your server’s journal have recorded? How much disk space is
+the journal using?
+
+<img width="923" height="290" alt="image" src="https://github.com/user-attachments/assets/b458d7d2-efbf-482e-8f58-3375d19af430" />
+
+<img width="491" height="73" alt="image" src="https://github.com/user-attachments/assets/390c6aea-6a42-4083-99cf-13eee27a9b13" />
+
+<img width="533" height="65" alt="image" src="https://github.com/user-attachments/assets/0096f3d9-10bb-4854-b5ba-3cd555923252" />
+
+<img width="497" height="83" alt="image" src="https://github.com/user-attachments/assets/f674720a-85a9-4a17-9b25-05cb4e4df964" />
+
+
+<img width="795" height="284" alt="image" src="https://github.com/user-attachments/assets/5bf6d526-3c35-4ce6-b27e-0a0e333f423a" />
