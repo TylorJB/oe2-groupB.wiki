@@ -12,4 +12,19 @@ This image shows the script being successfully run on our management vm.
 This image shows me verifying the host resolution by pinging the hostname and receiving a reply.
 <img width="475" height="222" alt="image" src="https://github.com/user-attachments/assets/6310e9fd-7970-40a8-8d2b-a4af8f0c7e05" />
 
+# Ticket 2 (Configuration Setup Management)
+
+This output verifies the version and codename of the management vm.
+<img width="559" height="104" alt="image" src="https://github.com/user-attachments/assets/72666545-e213-4fd7-b47a-825fceb47aff" />
+
+This file shows the configure hostnames so the server can resolve the other servers.
+<img width="443" height="217" alt="image" src="https://github.com/user-attachments/assets/623142b5-05c4-4270-9fe3-78ffcedc2094" />
+
+This shows the updated hostname and verified hostname
+<img width="265" height="79" alt="image" src="https://github.com/user-attachments/assets/dd6f3dda-fa03-42dd-bcd9-c131be45f185" />
+
+These tests prove connectivity between servers.
+<img width="1163" height="791" alt="image" src="https://github.com/user-attachments/assets/79203b16-ea2b-425e-99dd-9c19937d30b8" />
+
+
 
