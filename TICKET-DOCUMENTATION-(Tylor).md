@@ -91,3 +91,19 @@ the journal using?
 
 
 <img width="795" height="284" alt="image" src="https://github.com/user-attachments/assets/5bf6d526-3c35-4ce6-b27e-0a0e333f423a" />
+
+## Ticket 2.2 (sub ticket)
+
+<img width="485" height="218" alt="image" src="https://github.com/user-attachments/assets/08c3185a-50c8-4eec-9e54-c5853adef5a7" />
+
+<img width="532" height="125" alt="image" src="https://github.com/user-attachments/assets/c0e4766a-ed28-441c-9bd1-08beda1c69e0" />
+
+<img width="548" height="143" alt="image" src="https://github.com/user-attachments/assets/9b334df6-42f7-4c71-8425-a5ac221cd1b9" />
+
+<img width="908" height="248" alt="image" src="https://github.com/user-attachments/assets/abaae901-9938-4eee-b952-53ca3b5e9087" />
+
+<img width="708" height="254" alt="image" src="https://github.com/user-attachments/assets/0df832e2-a0ac-481a-8e5e-0932a0f2c70d" />
+
+<img width="644" height="365" alt="image" src="https://github.com/user-attachments/assets/6bd8ca80-a9db-4a5d-9fd6-d08766bac6fe" />
+
+<img width="576" height="351" alt="image" src="https://github.com/user-attachments/assets/79da72cc-fa3b-43c7-8050-c2dacdb9d09d" />
