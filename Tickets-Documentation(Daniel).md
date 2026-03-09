@@ -70,5 +70,46 @@ It only says the catalog was applied and not that any changes were actually made
 Notice: Applied catalog in 0.02 seconds 
 
 
+This shows me installing the Puppet agent on the database server
+<img width="1065" height="1046" alt="image" src="https://github.com/user-attachments/assets/3b8bf86c-d246-4453-a1df-5d832ab1f124" />
 
+This is the configured agent
+<img width="693" height="249" alt="image" src="https://github.com/user-attachments/assets/e0140f11-74dd-4b88-bf1d-122df5437a71" />
+
+This is the agent connecting to the puppet server
+<img width="1310" height="201" alt="image" src="https://github.com/user-attachments/assets/0415db58-a857-4749-9306-f0dc67f181a7" />
+
+This is the server receiving, and my manual acceptance of the CSR
+<img width="2385" height="222" alt="image" src="https://github.com/user-attachments/assets/186b0606-3064-40a0-a85a-b3e5cef4858d" />
+
+This is the agent successfully connecting to the puppet server and installing the catalogue
+<img width="1324" height="268" alt="image" src="https://github.com/user-attachments/assets/d74a47ff-5795-45cd-8c28-e08d65f0f4ad" />
+
+This is the status of the agent daemon
+<img width="1316" height="384" alt="image" src="https://github.com/user-attachments/assets/5743b60d-27b0-4f1b-b9bd-22f5b6080f48" />
+
+(a) Explain in your own words what happens between the agent generating a private key
+and the first successful catalog application. What is the role of the Puppet CA?
+The agent generates a key and sends a CSR to the puppet server with the agent's FQDN. The request is then manually or automatically signed, depending on what option the server is configured with. Future interactions are handled with a mutual handshake using the key and FQDN. After the handshake, the puppet server will give the agent server a list of dependencies it will have to install.
+
+(b) Why does Puppet require manual certificate signing by default? What are the risks
+of enabling autosigning for all agents (autosign = true in puppet.conf)?
+Auto-signing could lead to malicious devices posing as legitimate devices connecting to your server. This in not ideal, which is why a human should manually look over them in order to dictate whether they are real or not.
+
+(c) What command would you run to revoke the certificate of a node that has been
+decommissioned? Why is revoking (not just deleting) the certificate important?
+sudo /opt/puppetlabs/bin/puppetserver ca revoke --certname db-b.oe2.org.nz
+If the certificate is only deleted compared to revoked, it can still be used in the handshake to grant access to the server. If revoked the server will reject the request because it's blacklisted.
+
+This shows all servers are signed
+<img width="2407" height="153" alt="image" src="https://github.com/user-attachments/assets/dcf78d2a-d4b5-48df-a300-085ef1ca2c60" />
+
+This shows vim is removed
+<img width="865" height="661" alt="image" src="https://github.com/user-attachments/assets/f2cfd5f3-9b74-42d1-add2-3eb29ee3ebe8" />
+
+This shows vim was reinstalled as per the puppet servers manafest
+<img width="793" height="211" alt="image" src="https://github.com/user-attachments/assets/82a14174-2753-4d84-8662-ef65c599f221" />
+
+This shows the agent running while all resources were already installed with nothing changed
+<img width="778" height="215" alt="image" src="https://github.com/user-attachments/assets/475d1b5e-cd91-407b-ba76-25dd92d9e17b" />
 
