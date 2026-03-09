@@ -39,6 +39,7 @@ This shows how much memory the server has
 
 This is the puppet server config for the mgmt server
 <img width="638" height="390" alt="image" src="https://github.com/user-attachments/assets/5e900d26-a40d-4104-9b83-936a2b1fce83" />
+
 How much RAM does your management server have? What value did you set for -Xmx?
 Justify your choice: why should you not simply give Puppet all available RAM?
 In total the server has 4GB of ram to use so i set the value to 1 for both options because i did not know if that makes the total ram usage for the server 2 which is the max recommended. even if it means it is only using 1GB that still falls within the recommended requirements for the total amount on the server. it is not a good idea to allocate all the ram to one task because that will leave the rest of the processes no available ram to work with and the server might not even be using all the ram at any given time leading to inefficiency and/or crashes due to not enough available resources.
@@ -48,6 +49,7 @@ This shows the creation of the manifest directory and file
 
 This shows the directory structure of the production environment
 <img width="636" height="405" alt="image" src="https://github.com/user-attachments/assets/06675636-d94c-4c49-af1e-b2a3a4dc3a23" />
+
 Run ls -laR /etc/puppetlabs/code/environments/production/ and document the
 directory structure. What is the purpose of the environments/production/ path?
 What does the word “production” signify in Puppet’s environment model?
@@ -58,6 +60,7 @@ This shows the puppet server being started and checked
 
 This shows the puppet being test run and generating its required files
 <img width="544" height="195" alt="image" src="https://github.com/user-attachments/assets/5fc39674-141c-49a8-aada-63ef0ab4458d" />
+
 Paste the output of sudo puppet agent –test run on the management server. Identify
 and explain:
 (a) The line that shows the agent is creating a new SSL key and CSR.
