@@ -26,5 +26,14 @@ This shows the updated hostname and verified hostname
 These tests prove connectivity between servers.
 <img width="1163" height="791" alt="image" src="https://github.com/user-attachments/assets/79203b16-ea2b-425e-99dd-9c19937d30b8" />
 
+(b) Why does Puppet use FQDNs (e.g. mgmt-x.oe2.org.nz) rather than short hostnames
+(e.g. mgmt-x) for its TLS certificates? What problem could the short names
+cause?
+later on if we use an actual url we wont be able to rectify the ip with the short name. we can do this locally because there are no other ip addresses linked to Mgmt-b.
 
+This shows the puppet config of the mgmt server
+<img width="634" height="387" alt="image" src="https://github.com/user-attachments/assets/8d335572-6a02-46c5-9905-46d9df187e2c" />
+
+This shows how much memory the server has
+<img width="626" height="78" alt="image" src="https://github.com/user-attachments/assets/a40454c8-b3dc-4c0e-8032-d8df272b6c5e" />
 
