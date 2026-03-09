@@ -113,3 +113,6 @@ This shows vim was reinstalled as per the puppet servers manafest
 This shows the agent running while all resources were already installed with nothing changed
 <img width="778" height="215" alt="image" src="https://github.com/user-attachments/assets/475d1b5e-cd91-407b-ba76-25dd92d9e17b" />
 
+# Creating Modules
+This image shows the message of the day being pulled and applied to the app agent
+<img width="1096" height="480" alt="image" src="https://github.com/user-attachments/assets/134b3477-dc9e-4ed2-87a8-fea914a63da1" />
