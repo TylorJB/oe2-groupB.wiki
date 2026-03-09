@@ -109,7 +109,7 @@ the journal using?
 <img width="576" height="351" alt="image" src="https://github.com/user-attachments/assets/79da72cc-fa3b-43c7-8050-c2dacdb9d09d" />
 
 
-## Ticket 3.1 ( Creating Modules )
+# Ticket 3.1 ( Creating Modules )
 
 # On mgmt-x: confirm Puppet server is running
 sudo systemctl status puppetserver | head -5
