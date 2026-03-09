@@ -107,3 +107,51 @@ the journal using?
 <img width="644" height="365" alt="image" src="https://github.com/user-attachments/assets/6bd8ca80-a9db-4a5d-9fd6-d08766bac6fe" />
 
 <img width="576" height="351" alt="image" src="https://github.com/user-attachments/assets/79da72cc-fa3b-43c7-8050-c2dacdb9d09d" />
+
+
+Ticket 3.1 ( Creating Modules )
+
+# On mgmt-x: confirm Puppet server is running
+sudo systemctl status puppetserver | head -5
+# Confirm the module path exists and is correct
+sudo puppet config print modulepath
+# Confirm site.pp has at least one node definition
+sudo cat /etc/puppetlabs/code/environments/production/manifests/site.pp
+Paste the output of sudo puppet config print modulepath.
+What is the full path where modules should be created?
+<img width="919" height="506" alt="image" src="https://github.com/user-attachments/assets/5690350b-165a-4f18-8666-d88f9b7fdd9c" />
+
+Create the module directory structure
+Set a variable for the module path so you do not have to retype it:
+
+<img width="819" height="207" alt="image" src="https://github.com/user-attachments/assets/9f2b02ed-3ff0-4a75-89f3-8ae936f8ad85" />
+
+
+Writing init.pp manifest
+
+<img width="904" height="527" alt="image" src="https://github.com/user-attachments/assets/1c410746-6afb-43a0-abc8-a1a44d815c85" />
+
+In your own words, explain what idempotency means in the context of Puppet.
+Why is it important that running puppet agent –test twice in a row does not change
+the system on the second run if nothing has changed?
+What would a non-idempotent configuration management tool look like in practice?
+
+Copy the sudoers file into the module
+# Verify the copy succeeded and inspect its permissions
+
+<img width="903" height="576" alt="image" src="https://github.com/user-attachments/assets/67d81e34-df16-4524-a342-98e6fce1b09c" />
+
+set ownership and confirm 
+<img width="675" height="228" alt="image" src="https://github.com/user-attachments/assets/e5c6e994-89b3-462f-92d8-e9007df2addd" />
+
+Open site.pp and add include sudo to your db node definition:
+<img width="870" height="252" alt="image" src="https://github.com/user-attachments/assets/03d8d62c-c2ce-40d8-adf1-f96950373101" />
+
+triggering a manuel agent run on db-b
+<img width="720" height="193" alt="image" src="https://github.com/user-attachments/assets/6fe98a18-a62a-483a-83b5-d076e4f0901b" />
+
+1. Which resources were changed? Which were already in the correct state?
+2. Run the agent a second time immediately. What happens? Why?
+
+
+
