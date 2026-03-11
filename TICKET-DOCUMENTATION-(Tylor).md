@@ -1,6 +1,6 @@
 Tylor's ticket documentation
 
-## Ticket 2.1 (Week 2 ticket 1)
+# Ticket 2.1 (Week 2 ticket 1)
 <img width="309" height="63" alt="image" src="https://github.com/user-attachments/assets/c0c0fb1e-9405-404a-a837-747ba5abb790" />
 
 <img width="548" height="72" alt="image" src="https://github.com/user-attachments/assets/bb7a6199-3fa3-4043-9924-b42748f4749c" />
@@ -92,7 +92,7 @@ the journal using?
 
 <img width="795" height="284" alt="image" src="https://github.com/user-attachments/assets/5bf6d526-3c35-4ce6-b27e-0a0e333f423a" />
 
-## Ticket 2.2 (sub ticket)
+# Ticket 2.2 (sub ticket)
 
 <img width="485" height="218" alt="image" src="https://github.com/user-attachments/assets/08c3185a-50c8-4eec-9e54-c5853adef5a7" />
 
@@ -111,11 +111,11 @@ the journal using?
 
 # Ticket 3.1 ( Creating Modules )
 
-# On mgmt-x: confirm Puppet server is running
+On mgmt-x: confirm Puppet server is running
 sudo systemctl status puppetserver | head -5
-# Confirm the module path exists and is correct
+Confirm the module path exists and is correct
 sudo puppet config print modulepath
-# Confirm site.pp has at least one node definition
+Confirm site.pp has at least one node definition
 sudo cat /etc/puppetlabs/code/environments/production/manifests/site.pp
 Paste the output of sudo puppet config print modulepath.
 What is the full path where modules should be created?
@@ -137,7 +137,7 @@ the system on the second run if nothing has changed?
 What would a non-idempotent configuration management tool look like in practice?
 
 Copy the sudoers file into the module
-# Verify the copy succeeded and inspect its permissions
+Verify the copy succeeded and inspect its permissions
 
 <img width="903" height="576" alt="image" src="https://github.com/user-attachments/assets/67d81e34-df16-4524-a342-98e6fce1b09c" />
 
