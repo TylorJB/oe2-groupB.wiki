@@ -162,8 +162,34 @@ install? Which of these are system databases and which are potentially unsafe?
 <img width="214" height="153" alt="image" src="https://github.com/user-attachments/assets/886f905d-d3be-4ff6-acd2-1541e886b292" />
 
 mysql stores user and permission data
-2. Paste the output of the SELECT user, host, plugin... query. How many user
-accounts exist? Are there any anonymous (”) users?
+2. Paste the output of the SELECT user, host, plugin... query. How many user accounts exist? Are there any anonymous (”) users?
+<img width="380" height="150" alt="image" src="https://github.com/user-attachments/assets/0085f5d5-c986-41a8-b9c6-cefb9755ccb2" />
+
 3. What authentication plugin does the root account use? Why is unix_socket authentication more secure than a password for the root account in this context?
+<img width="708" height="120" alt="image" src="https://github.com/user-attachments/assets/5fe2e9fb-0266-4dda-bf2e-033876761aa6" />
+
+Only the root user can run commands.
+
+Restarting the service with puppet
+<img width="1060" height="551" alt="image" src="https://github.com/user-attachments/assets/30d7a051-a469-44dd-b87d-3ac784cd313c" />
+
+1. When you stopped the service and ran Puppet, what did the agent output show? Did it restart the service?
+<img width="1106" height="554" alt="image" src="https://github.com/user-attachments/assets/10bf1108-c3e9-479c-866f-11b96640bbb5" />
+
+Changed stopped to running
+2. When you changed max_connections, did Puppet restore the original value? Paste the relevant agent output lines.
+max_connections has been updated to 500
+
+3. Did Puppet restart MariaDB after restoring the config? Which relationship in the
+manifests caused this? Trace the chain: config file change → which arrow in init.pp? →
+service refresh.
+Class['mariadb::config'] ~> Class['mariadb::service']
+The file directory refreshed the service.
+
+4. Consider a real-world scenario: a DBA manually increases max_connections to cope
+with a load spike at 2 AM. The next Puppet run at 3 AM reverts it. What processes or
+Puppet features would you use to prevent this while still managing the config file with
+Puppet?
+the facts could be stored making a routine to change the max_connections during peak times.
 
 
