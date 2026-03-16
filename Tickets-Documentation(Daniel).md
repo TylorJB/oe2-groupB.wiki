@@ -158,6 +158,7 @@ MariaDB listening? Does this match the bind-address in the config?
 1. Paste the output of SHOW DATABASES;. What databases are present after a fresh
 install? Which of these are system databases and which are potentially unsafe?
 <img width="214" height="153" alt="image" src="https://github.com/user-attachments/assets/886f905d-d3be-4ff6-acd2-1541e886b292" />
+
 mysql stores user and permission data
 2. Paste the output of the SELECT user, host, plugin... query. How many user
 accounts exist? Are there any anonymous (”) users?
