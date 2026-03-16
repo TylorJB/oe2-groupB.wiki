@@ -113,6 +113,54 @@ This shows vim was reinstalled as per the puppet servers manafest
 This shows the agent running while all resources were already installed with nothing changed
 <img width="778" height="215" alt="image" src="https://github.com/user-attachments/assets/475d1b5e-cd91-407b-ba76-25dd92d9e17b" />
 
-# Creating Modules
+# Ticket 3 (Creating Modules)
 This image shows the message of the day being pulled and applied to the app agent
 <img width="1096" height="480" alt="image" src="https://github.com/user-attachments/assets/134b3477-dc9e-4ed2-87a8-fea914a63da1" />
+
+# Ticket 4 (Managing MariaDB)
+
+Creating required paths and directories
+<img width="864" height="355" alt="image" src="https://github.com/user-attachments/assets/2074b785-ad86-47ad-90b1-78b320244bc0" />
+
+MariaDB init file
+<img width="786" height="290" alt="image" src="https://github.com/user-attachments/assets/c49bfae1-3379-4390-8c31-f5580d83e4f9" />
+
+MariaDB install file
+<img width="665" height="232" alt="image" src="https://github.com/user-attachments/assets/dbabc161-da52-4e4d-b4d6-d40cd13ff257" />
+
+MariaDB config file
+<img width="855" height="274" alt="image" src="https://github.com/user-attachments/assets/2f6d75da-3c73-4b8a-a56f-d3cf3831567a" />
+
+MariaDB service file
+<img width="733" height="216" alt="image" src="https://github.com/user-attachments/assets/9910a00f-5a3f-4368-9f2c-9ed2342269d9" />
+
+Downloading the server behavior config file
+<img width="1097" height="307" alt="image" src="https://github.com/user-attachments/assets/b3b203ed-0e98-4529-a55c-1243c6eab64d" />
+
+File validation
+<img width="1094" height="208" alt="image" src="https://github.com/user-attachments/assets/38be9e35-46e5-4cd1-a591-7a480d37ea4b" />
+
+Added mariadb to the servers requirements 
+<img width="701" height="402" alt="image" src="https://github.com/user-attachments/assets/f3caa44a-2a5d-4d6f-88d3-22f28f37d20e" />
+
+pulling catalogue
+<img width="1094" height="384" alt="image" src="https://github.com/user-attachments/assets/aab0518f-cadf-4902-8cab-b13074ad8093" />
+
+Verifying mariadb server
+<img width="1092" height="514" alt="image" src="https://github.com/user-attachments/assets/3e5c3b6a-e7e7-4c6a-ab80-6ae7166d0693" />
+
+1. What MariaDB version is installed on db-x?
+10.11.14
+2. What does sudo ss -tlnp | grep mariadb show? On which address and port is
+MariaDB listening? Does this match the bind-address in the config?
+<img width="870" height="41" alt="image" src="https://github.com/user-attachments/assets/036d954b-b5e6-4f2a-8568-35b5ea7ad56e" />
+
+1. Paste the output of SHOW DATABASES;. What databases are present after a fresh
+install? Which of these are system databases and which are potentially unsafe?
+<img width="214" height="153" alt="image" src="https://github.com/user-attachments/assets/886f905d-d3be-4ff6-acd2-1541e886b292" />
+mysql stores user and permission data
+2. Paste the output of the SELECT user, host, plugin... query. How many user
+accounts exist? Are there any anonymous (”) users?
+3. What authentication plugin does the root account use? Why is unix_socket authentication more secure than a password for the root account in this context?
+
+
