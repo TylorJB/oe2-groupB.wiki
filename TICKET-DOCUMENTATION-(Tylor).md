@@ -1,25 +1,52 @@
 Tylor's ticket documentation
 
 # Ticket 2.1 (Week 2 ticket 1)
+## Write the script
+create a simple shell script
+
 <img width="309" height="63" alt="image" src="https://github.com/user-attachments/assets/c0c0fb1e-9405-404a-a837-747ba5abb790" />
+
+Make the ticket executable and test manually
 
 <img width="548" height="72" alt="image" src="https://github.com/user-attachments/assets/bb7a6199-3fa3-4043-9924-b42748f4749c" />
 
+Write the unit file.
 <img width="512" height="236" alt="image" src="https://github.com/user-attachments/assets/74c28fba-c092-46b4-960b-a64de3407973" />
 
-<img width="726" height="288" alt="image" src="https://github.com/user-attachments/assets/b3dba987-db24-47ad-bc46-8614f7bf56da" />
-(a) Loaded — what does this line tell you?
-(b) Active — what state is the service in and since when?
-(c) Main PID — what is the process ID of hello.sh?
-(d) The log lines at the bottom — what do they show?
+Register, start and refresh:
 
+<img width="726" height="288" alt="image" src="https://github.com/user-attachments/assets/b3dba987-db24-47ad-bc46-8614f7bf56da" />
+
+(a) Loaded — what does this line tell you?
+disabled — the service is not enabled to start automatically on boot. It won't run unless you manually start it or something else triggers it.
+
+preset: enabled — the system's default policy (the "preset") says this type of service should be enabled by default. However, the preset is just a recommendation/template — it hasn't actually been applied to this service yet, or it was overridden.
+
+(b) Active — what state is the service in and since when?
+The script ran and completed successfully
+
+(c) Main PID — what is the process ID of hello.sh?
+The name of the running script
+
+(d) The log lines at the bottom — what do they show?
+The log lines at the bottom of systemctl status output show the most recent journal entries for that service 
+
+###Explore the logs: 
 
 <img width="737" height="230" alt="image" src="https://github.com/user-attachments/assets/4a78e736-23ab-4b7e-8d9b-f3f2ab1490ac" />
 
 (a) What does the SyslogIdentifier= directive in your unit file do? Try changing it
 to MyFirstService, reloading, and restarting. What changes in the journal output?
+
+SyslogIdentifier= sets the name/tag that appears in the journal for every log line produced by that service. It's the label systemd uses to identify which service a log entry came from. The only thing that changes is the identifier tag in each log line 
+
 (b) Where is the output of echo in hello.sh being sent? Why does it appear in the
 journal even though you did not configure any log file?
+
+The echo command writes to stdout (standard output). When systemd launches a service, it automatically pipes stdout and stderr directly to journald — the logging daemon that's part of systemd.
+
+###Control the service: 
+Below I am stopping the service, confirming the stoppage, starting it again, enabling an automatic start on every boot, confirming its enabled and worked, then checking what enabling it did in the file system.
 
 <img width="791" height="330" alt="image" src="https://github.com/user-attachments/assets/275c9f54-c381-40d6-bec9-686003132935" />
 <img width="683" height="50" alt="image" src="https://github.com/user-attachments/assets/cb802133-6d45-413a-b418-7393468004c6" />
@@ -27,9 +54,15 @@ journal even though you did not configure any log file?
 (a) What is the difference between systemctl start and systemctl enable? Can a
 service be started but not enabled? Can it be enabled but not currently started? Give
 an example of when each situation would occur in practice.
+
+Systemct1 starts the service right now but is only temporary and does not survive reboot. Wheras systemct1 enable configures an auto start on reboot but does not start right now. 
+Yes it can be started an not enabled. Example: You're debugging a service and want to test it running without committing it to start on every boot. You run systemctl start hello.service to test it, but leave it disabled so it doesn't run automatically after a reboot. Yes it can be enabled and not be started. Example: You've just installed and enabled a web server like nginx (systemctl enable nginx), but the server hasn't been rebooted yet and you haven't manually started it. It's queued to start on next boot but isn't running right now.
+
+
 (b) After running systemctl enable hello.service, check what changed on the
 filesystem:
 What did systemd create, and why?
+When you run systemctl enable hello.service, systemd creates a symlink in the appropriate target directory. Systemd uses targets (like multi-user.target) as boot milestones. By placing a symlink to your service inside multi-user.target.wants/, systemd knows to start hello.service automatically whenever that target is reached during boot.
 
 ## Task B: Creating a Production-Style Service
 
