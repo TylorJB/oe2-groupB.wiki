@@ -166,10 +166,13 @@ Remove scripts, directories and config files.
 <img width="795" height="284" alt="image" src="https://github.com/user-attachments/assets/5bf6d526-3c35-4ce6-b27e-0a0e333f423a" />
 
 # Ticket 2.2 (sub ticket)
+## Install the Puppet Agent on the db-b server.
 
 <img width="485" height="218" alt="image" src="https://github.com/user-attachments/assets/08c3185a-50c8-4eec-9e54-c5853adef5a7" />
 
 <img width="532" height="125" alt="image" src="https://github.com/user-attachments/assets/c0e4766a-ed28-441c-9bd1-08beda1c69e0" />
+
+Configue the db-b Agent
 
 <img width="548" height="143" alt="image" src="https://github.com/user-attachments/assets/9b334df6-42f7-4c71-8425-a5ac221cd1b9" />
 
@@ -215,12 +218,15 @@ Verify the copy succeeded and inspect its permissions
 <img width="903" height="576" alt="image" src="https://github.com/user-attachments/assets/67d81e34-df16-4524-a342-98e6fce1b09c" />
 
 set ownership and confirm 
+
 <img width="675" height="228" alt="image" src="https://github.com/user-attachments/assets/e5c6e994-89b3-462f-92d8-e9007df2addd" />
 
 Open site.pp and add include sudo to your db node definition:
+
 <img width="870" height="252" alt="image" src="https://github.com/user-attachments/assets/03d8d62c-c2ce-40d8-adf1-f96950373101" />
 
 triggering a manuel agent run on db-b
+
 <img width="720" height="193" alt="image" src="https://github.com/user-attachments/assets/6fe98a18-a62a-483a-83b5-d076e4f0901b" />
 
 1. Which resources were changed? Which were already in the correct state?
@@ -228,9 +234,11 @@ triggering a manuel agent run on db-b
 
 
 Linking facter. And running factor commands
+
 <img width="522" height="114" alt="image" src="https://github.com/user-attachments/assets/e71f1008-d261-4024-a858-7461090baf66" />
 
 running factor commands on db-b 
+
 <img width="572" height="244" alt="image" src="https://github.com/user-attachments/assets/dc009f94-e075-425e-af43-8839fb98d5e3" />
 Record the values of the following facts from db-x:
 networking.hostname
@@ -241,9 +249,11 @@ processors.count
 
 
 Creating motd
+
 <img width="679" height="78" alt="image" src="https://github.com/user-attachments/assets/a826a63b-26b5-44bc-a459-20ac050e45fe" />
 
 createting erb template
+
 <img width="704" height="360" alt="image" src="https://github.com/user-attachments/assets/7189accf-683d-4060-925f-72f810141bb5" />
 
 Create init.pp for the motd module:
@@ -251,9 +261,11 @@ Create init.pp for the motd module:
 <img width="764" height="392" alt="image" src="https://github.com/user-attachments/assets/6e82a3fd-6d7e-4313-91ce-ece76523fd19" />
 
 Apply the motd module to all nodes
+
 <img width="840" height="437" alt="image" src="https://github.com/user-attachments/assets/a35afa95-2962-4199-8646-951825978c8e" />
 
 Add include motd to every node definition in site.pp:
+
 <img width="847" height="223" alt="image" src="https://github.com/user-attachments/assets/068cf325-33af-4a7d-b068-6b1146379f72" />
 
 
@@ -261,12 +273,14 @@ Add include motd to every node definition in site.pp:
 
 
 created and including common file
+
 <img width="804" height="391" alt="image" src="https://github.com/user-attachments/assets/c384747c-2a0f-488e-a848-e94a58c68d47" />
 
 <img width="879" height="427" alt="image" src="https://github.com/user-attachments/assets/20435765-926a-4b57-92e0-5d6d077633a8" />
 
 
 all changes applied in all servers 
+
 <img width="657" height="142" alt="image" src="https://github.com/user-attachments/assets/b92a501c-d85a-4770-b152-6eb32ef6f4dd" />
 
 
