@@ -11,6 +11,7 @@ Make the ticket executable and test manually
 <img width="548" height="72" alt="image" src="https://github.com/user-attachments/assets/bb7a6199-3fa3-4043-9924-b42748f4749c" />
 
 Write the unit file.
+
 <img width="512" height="236" alt="image" src="https://github.com/user-attachments/assets/74c28fba-c092-46b4-960b-a64de3407973" />
 
 Register, start and refresh:
@@ -31,7 +32,7 @@ The name of the running script
 (d) The log lines at the bottom — what do they show?
 The log lines at the bottom of systemctl status output show the most recent journal entries for that service 
 
-###Explore the logs: 
+### Explore the logs: 
 
 <img width="737" height="230" alt="image" src="https://github.com/user-attachments/assets/4a78e736-23ab-4b7e-8d9b-f3f2ab1490ac" />
 
@@ -45,7 +46,7 @@ journal even though you did not configure any log file?
 
 The echo command writes to stdout (standard output). When systemd launches a service, it automatically pipes stdout and stderr directly to journald — the logging daemon that's part of systemd.
 
-###Control the service: 
+### Control the service: 
 Below I am stopping the service, confirming the stoppage, starting it again, enabling an automatic start on every boot, confirming its enabled and worked, then checking what enabling it did in the file system.
 
 <img width="791" height="330" alt="image" src="https://github.com/user-attachments/assets/275c9f54-c381-40d6-bec9-686003132935" />
@@ -62,6 +63,7 @@ Yes it can be started an not enabled. Example: You're debugging a service and wa
 (b) After running systemctl enable hello.service, check what changed on the
 filesystem:
 What did systemd create, and why?
+
 When you run systemctl enable hello.service, systemd creates a symlink in the appropriate target directory. Systemd uses targets (like multi-user.target) as boot milestones. By placing a symlink to your service inside multi-user.target.wants/, systemd knows to start hello.service automatically whenever that target is reached during boot.
 
 ## Task B: Creating a Production-Style Service
