@@ -126,12 +126,14 @@ MariaDB init file
 <img width="786" height="290" alt="image" src="https://github.com/user-attachments/assets/c49bfae1-3379-4390-8c31-f5580d83e4f9" />
 
 MariaDB install file
+
 <img width="665" height="232" alt="image" src="https://github.com/user-attachments/assets/dbabc161-da52-4e4d-b4d6-d40cd13ff257" />
 
 MariaDB config file
 <img width="855" height="274" alt="image" src="https://github.com/user-attachments/assets/2f6d75da-3c73-4b8a-a56f-d3cf3831567a" />
 
 MariaDB service file
+
 <img width="733" height="216" alt="image" src="https://github.com/user-attachments/assets/9910a00f-5a3f-4368-9f2c-9ed2342269d9" />
 
 Downloading the server behavior config file
