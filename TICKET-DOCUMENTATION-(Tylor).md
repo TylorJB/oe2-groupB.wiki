@@ -68,15 +68,27 @@ When you run systemctl enable hello.service, systemd creates a symlink in the ap
 
 ## Task B: Creating a Production-Style Service
 
+Create the script /opt/diskmon/diskmon.sh:
+
 <img width="502" height="397" alt="image" src="https://github.com/user-attachments/assets/1bcfaf97-5ba1-4fb3-9e78-90e8cf8be9b9" />
+
+Test the script runs correctly before turning it into a service:
 
 <img width="622" height="165" alt="image" src="https://github.com/user-attachments/assets/21f6b218-ea01-44f2-a4c9-08b2b6fd929d" />
 
+### Create a dedicated system user:
+
 <img width="621" height="130" alt="image" src="https://github.com/user-attachments/assets/893a2ade-6d0f-447a-ade2-a365f1b90d2a" />
+
+### Create the Environment File 
 
 <img width="510" height="123" alt="image" src="https://github.com/user-attachments/assets/8db6636e-361b-4ca7-a1e3-885b2d459672" />
 
+### Write the Production Unit File:
+
 <img width="512" height="564" alt="image" src="https://github.com/user-attachments/assets/f71c0904-8d20-4021-8f41-e7e0796af7db" />
+
+### Enable, start and verify the service:
 
 <img width="910" height="462" alt="image" src="https://github.com/user-attachments/assets/059a8174-25a2-4822-b4ec-ca796a4cced0" />
 
@@ -84,14 +96,33 @@ Paste the output of systemctl status diskmon.service here. Identify the followin
 fields in the output: Loaded, Active, Main PID, CGroup, and the most recent log
 lines.
 
+The image is above. 
+* Loaded - enabled; enabled
+* Active - active( running)
+* Main PID - 49754 (diskmon.sh)
+* CGroup - /system.slice/diskmon.service
+* Log lines - log lines containing backup-b.
+
+### Test the restart policy
+
 <img width="942" height="382" alt="image" src="https://github.com/user-attachments/assets/97ae90ec-b947-4f3f-b97c-d54506cd73dd" />
 
+
 (a) How long did it take for systemd to restart the service after the kill?
+
+10 seconds
+
 (b) What would happen if you changed Restart=on-failure to Restart=always?
 When would each be the better choice?
+
+Restart on failure: Service exits with a non-zero exit code, is killed by a signal, or times out. Restart=always: Service stops for any reason — including a clean exit (exit code 0). Restart always would be better, as usually things like databases should always be running.
+
 (c) What is the purpose of RestartSec=10s? Why not set it to 0?
 
+RestartSec=10s tells systemd to wait 10 seconds before attempting to restart the service after it stops.
 
+## Mastering journalctl
+Working through some exercises.
 <img width="919" height="709" alt="image" src="https://github.com/user-attachments/assets/7e85f13c-6770-441d-a688-baa86abf9b5e" />
 
 <img width="916" height="246" alt="image" src="https://github.com/user-attachments/assets/c9f900fa-4b84-4870-9ceb-1dd4f3346954" />
@@ -116,14 +147,21 @@ the message text that the journal captures automatically.
 (c) How many boots does your server’s journal have recorded? How much disk space is
 the journal using?
 
+Returning server to baseline.
+
+Stop and diable diskmon
 <img width="923" height="290" alt="image" src="https://github.com/user-attachments/assets/b458d7d2-efbf-482e-8f58-3375d19af430" />
+
+Remove the unit files
 
 <img width="491" height="73" alt="image" src="https://github.com/user-attachments/assets/390c6aea-6a42-4083-99cf-13eee27a9b13" />
 
+Remove boot symlinks
 <img width="533" height="65" alt="image" src="https://github.com/user-attachments/assets/0096f3d9-10bb-4854-b5ba-3cd555923252" />
 
 <img width="497" height="83" alt="image" src="https://github.com/user-attachments/assets/f674720a-85a9-4a17-9b25-05cb4e4df964" />
 
+Remove scripts, directories and config files.
 
 <img width="795" height="284" alt="image" src="https://github.com/user-attachments/assets/5bf6d526-3c35-4ce6-b27e-0a0e333f423a" />
 
