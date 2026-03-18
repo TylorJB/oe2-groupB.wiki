@@ -280,7 +280,10 @@ created and including common file
 
 
 all changes applied in all servers 
+Run on backup server 
+<img width="918" height="442" alt="image" src="https://github.com/user-attachments/assets/40925094-f731-4107-94a4-ab342c2ae692" />
 
+run o
 <img width="657" height="142" alt="image" src="https://github.com/user-attachments/assets/b92a501c-d85a-4770-b152-6eb32ef6f4dd" />
 
 # Lab 4.2
@@ -329,3 +332,23 @@ happens to UDP log messages if the server is temporarily unavailable?
 
 ## Add the module to site.pp via the common class
 <img width="718" height="204" alt="image" src="https://github.com/user-attachments/assets/484ed758-8196-42a7-8c92-6a350fe5e941" />
+
+Apply to mgmt-x first, then all agents
+
+<img width="939" height="335" alt="image" src="https://github.com/user-attachments/assets/cd045480-ef75-41fc-837a-14cb195f2112" />
+
+<img width="582" height="99" alt="image" src="https://github.com/user-attachments/assets/616c5a68-c8b8-4358-988f-4e0fab056958" />
+
+## 7: Apply to mgmt-x first, then all agents
+
+<img width="938" height="444" alt="image" src="https://github.com/user-attachments/assets/cc1e0fc8-c784-4ba6-b3bc-511666796e7f" />
+
+<img width="681" height="295" alt="image" src="https://github.com/user-attachments/assets/c434124f-6e10-40c6-a071-cfaacbe60d91" />
+
+<img width="951" height="426" alt="image" src="https://github.com/user-attachments/assets/69a63884-de39-4dc8-9ad2-9aa70dfc2ccd" />
+
+## Verify live log forwarding between nodes
+
+## Interpreting Aggregated Logs
+
+## Read and interpret real log entries from multiple nodes
