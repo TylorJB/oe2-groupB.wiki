@@ -283,4 +283,49 @@ all changes applied in all servers
 
 <img width="657" height="142" alt="image" src="https://github.com/user-attachments/assets/b92a501c-d85a-4770-b152-6eb32ef6f4dd" />
 
+# Lab 4.2
+On mgmt-x: confirm Puppet server is healthy. Confirm rsyslog is already installed and running on mgmt-x. 
+Set the module path variable. Create the full module directory tree
+<img width="920" height="437" alt="image" src="https://github.com/user-attachments/assets/049d8e06-0034-4d4b-be12-b78b56cce6f4" />
 
+On mgmt-x, what is the current rsyslog version?
+Is rsyslog already listening on any ports? Run sudo ss -ulnp | grep rsyslog and
+paste the output. (Expected: nothing — it does not yet listen for remote logs.)
+
+## Write init.pp — the module entry point
+
+<img width="619" height="30" alt="image" src="https://github.com/user-attachments/assets/e6ad8dbc-98a8-4ec9-9d2f-37fd284c549a" />
+
+<img width="830" height="249" alt="image" src="https://github.com/user-attachments/assets/1fd3fffd-fce1-48d8-b7ca-e99007a4c03f" />
+
+## Write config.pp
+
+<img width="595" height="26" alt="image" src="https://github.com/user-attachments/assets/4d8287c2-455f-40ca-841c-88ed261d95ad" />
+
+
+<img width="826" height="755" alt="image" src="https://github.com/user-attachments/assets/698cf9cf-7d0b-460a-9352-39acce0589a6" />
+
+## Write service.pp
+sudo nano $MODPATH/logging/manifests/service.pp
+
+<img width="599" height="30" alt="image" src="https://github.com/user-attachments/assets/8a3956e8-4d5e-4b54-9f02-8737df5a4350" />
+
+<img width="800" height="221" alt="image" src="https://github.com/user-attachments/assets/b99289d2-f770-4df5-a118-ee6f494c170e" />
+
+## Write the rsyslog ERB template
+
+<img width="609" height="37" alt="image" src="https://github.com/user-attachments/assets/310df33f-77e8-4d6f-8a90-c1b3fc5ecb60" />
+
+<img width="840" height="932" alt="image" src="https://github.com/user-attachments/assets/327b5af6-6977-4949-9c0d-3d0e8a5488d6" />
+
+1. Which lines will appear in 90-puppet-managed.conf on mgmt-x that will NOT
+appear on db-x?
+2. What does the target line in the client block resolve to? The template uses
+@log_server, which comes from the $log_server class parameter in config.pp. What
+is its default value, and how does /etc/hosts (configured in Lab 2.2) make this short
+hostname resolvable without requiring a DNS server?
+3. Why is TCP preferred over UDP for log forwarding in a monitoring context? What
+happens to UDP log messages if the server is temporarily unavailable?
+
+## Add the module to site.pp via the common class
+<img width="718" height="204" alt="image" src="https://github.com/user-attachments/assets/484ed758-8196-42a7-8c92-6a350fe5e941" />
