@@ -192,4 +192,43 @@ Puppet features would you use to prevent this while still managing the config fi
 Puppet?
 the facts could be stored making a routine to change the max_connections during peak times.
 
-# Ticket 6
+# Ticket 6 (Setting Up Nagios)
+
+Installing puppet nagios core
+<img width="868" height="417" alt="image" src="https://github.com/user-attachments/assets/28d7ab4c-3f64-4dbe-89a5-7884eeced8d6" />
+
+Module directory structure
+<img width="776" height="213" alt="image" src="https://github.com/user-attachments/assets/924476b8-5c74-4be1-aec3-43f6577893d8" />
+
+Init.pp
+<img width="732" height="309" alt="image" src="https://github.com/user-attachments/assets/02100900-5fa4-4063-873e-ab3db0f47980" />
+
+Install.pp
+<img width="1089" height="677" alt="image" src="https://github.com/user-attachments/assets/efbe5163-b051-4d97-9e4e-365f32ebede8" />
+
+Including nagios on mgmt node
+<img width="388" height="123" alt="image" src="https://github.com/user-attachments/assets/7c94b854-3373-40db-837e-87b060a393c3" />
+
+Add nagios user
+<img width="1091" height="152" alt="image" src="https://github.com/user-attachments/assets/9d068fec-32aa-40b5-8b60-5d15919e073d" />
+
+1. Paste the output of id nagios. What UID was assigned? Note that Puppet did not create this user — which command confirms that?
+<img width="656" height="37" alt="image" src="https://github.com/user-attachments/assets/e9711720-d3d0-4783-8bd3-90447ffa6358" />
+
+2. Can you access http://<your-server-ip>/nagios4 in a browser? What do you see? (You cannot log in yet — the password file does not exist.)
+<img width="520" height="636" alt="image" src="https://github.com/user-attachments/assets/1c276809-97a9-4fd6-b4b5-c511c846f82e" />
+
+3. Was the a2enmod cgi exec resource applied? How can you tell from the agent run output?
+The webserver is running but blocked
+
+Added password files to puppet
+<img width="867" height="101" alt="image" src="https://github.com/user-attachments/assets/f273e213-bc7c-4b80-9d90-13b518e952b4" />
+
+Verify nagios puppet config
+<img width="928" height="629" alt="image" src="https://github.com/user-attachments/assets/ec601fff-7cb4-4f30-877e-b1aa30e24a5a" />
+
+1. Document the output of cat /etc/nagios4/conf.d/ppt_hosts.cfg. What did puppet generate? Does the syntax look like standard Nagios host definition format?
+It made a user for the database server
+2. Run sudo nagios4 -v /etc/nagios4/nagios.cfg. This validates the Nagios configuration without starting the daemon. Paste the final summary lines. Are there any errors?
+3. Why does the conf.d directory have group puppet rather than nagios or www-data?
+Who writes files into this directory, and why does that determine the group ownership?
