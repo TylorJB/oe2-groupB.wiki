@@ -388,3 +388,7 @@ forwading is restored
 <img width="933" height="389" alt="image" src="https://github.com/user-attachments/assets/19386f17-9545-4775-9dcd-2d48a818f265" />
 
 <img width="899" height="93" alt="image" src="https://github.com/user-attachments/assets/0fa48f04-b86d-48a6-93ef-36615dae081d" />
+
+Logging on app-server is working
+<img width="645" height="57" alt="image" src="https://github.com/user-attachments/assets/02ea03e1-4088-4c7f-812e-b9df4e5f1b03" />
+
