@@ -192,4 +192,4 @@ Puppet features would you use to prevent this while still managing the config fi
 Puppet?
 the facts could be stored making a routine to change the max_connections during peak times.
 
-
+# Ticket 6
