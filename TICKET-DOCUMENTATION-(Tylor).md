@@ -348,7 +348,43 @@ Apply to mgmt-x first, then all agents
 <img width="951" height="426" alt="image" src="https://github.com/user-attachments/assets/69a63884-de39-4dc8-9ad2-9aa70dfc2ccd" />
 
 ## Verify live log forwarding between nodes
+testing for a log on db server but permission denied 
+<img width="753" height="202" alt="image" src="https://github.com/user-attachments/assets/e448ae2f-88b7-4dba-ab02-4200bfd1dd4d" />
+
+adding permissions 
+
+It worked 
+<img width="833" height="104" alt="image" src="https://github.com/user-attachments/assets/4a1caba1-0d35-4ab8-97e7-9789a4539653" />
+
+<img width="820" height="92" alt="image" src="https://github.com/user-attachments/assets/165fdc77-99f1-429c-a210-14e0b5c46382" />
+
+creating logs on db server
+<img width="713" height="162" alt="image" src="https://github.com/user-attachments/assets/06ebc47c-ed3b-4d6d-abf3-22b7133b216e" />
+
+Live messages appear on management server
+<img width="944" height="265" alt="image" src="https://github.com/user-attachments/assets/5ff81029-531f-4b61-ab8f-368df2db4160" />
+
+inspecting per hostname
+<img width="611" height="421" alt="image" src="https://github.com/user-attachments/assets/4e61af9e-b10d-40ea-bc26-dd7b53679795" />
+
+count how many distinct program logs have arrived from each host
+<img width="852" height="202" alt="image" src="https://github.com/user-attachments/assets/de982565-ce4d-4e0b-8efe-06e2a82ea3cf" />
+
+
+
 
 ## Interpreting Aggregated Logs
+Show last 5 log entries from across all hosts
+<img width="927" height="140" alt="image" src="https://github.com/user-attachments/assets/4de0b673-db8a-4dd8-9d29-26c6a61770db" />
 
-## Read and interpret real log entries from multiple nodes
+On db-x, manually delete the rsyslog drop-in config:
+<img width="841" height="141" alt="image" src="https://github.com/user-attachments/assets/f8d87355-4ade-4f49-afbd-880ac8573698" />
+
+does not appear in management server
+<img width="867" height="86" alt="image" src="https://github.com/user-attachments/assets/5261ef59-75f5-47a5-bc82-f0abe03bc2ff" />
+
+
+forwading is restored
+<img width="933" height="389" alt="image" src="https://github.com/user-attachments/assets/19386f17-9545-4775-9dcd-2d48a818f265" />
+
+<img width="899" height="93" alt="image" src="https://github.com/user-attachments/assets/0fa48f04-b86d-48a6-93ef-36615dae081d" />
