@@ -234,3 +234,26 @@ It made a user for the database server
 2. Run sudo nagios4 -v /etc/nagios4/nagios.cfg. This validates the Nagios configuration without starting the daemon. Paste the final summary lines. Are there any errors?
 3. Why does the conf.d directory have group puppet rather than nagios or www-data?
 Who writes files into this directory, and why does that determine the group ownership?
+
+Created and verified htpasswd.users
+<img width="877" height="135" alt="image" src="https://github.com/user-attachments/assets/1f8a0aa1-0696-4e04-94c7-1cffa0786328" />
+
+1. Document the output of cat /etc/nagios4/conf.d/ppt_hosts.cfg. What did Puppet generate? Does the syntax look like standard Nagios host definition format?
+Puppet generated a host per server
+2. Run sudo nagios4 -v /etc/nagios4/nagios.cfg. This validates the Nagios configuration without starting the daemon. Paste the final summary lines. Are there any errors?
+Total Warnings: 1
+Total Errors:   0
+
+3. Why does the conf.d directory have group puppet rather than nagios or www-data?
+Who writes files into this directory, and why does that determine the group ownership?
+Puppet writes the files whereas nagios only reads the files.
+
+1. Paste the output of sudo systemctl status nagios4. Is it active (running)?
+<img width="1099" height="531" alt="image" src="https://github.com/user-attachments/assets/faa2d0d0-de2b-455f-8190-7d52e6bce446" />
+It is active and running
+2. Paste the last 10 lines of /var/log/nagios4/nagios.log. Can you find a line indicating Nagios successfully read the configuration and started monitoring?
+<img width="1082" height="196" alt="image" src="https://github.com/user-attachments/assets/d180f539-55f7-435c-991b-4048ed9022e0" />
+The server has started and has been outputting logs
+3. Run the agent a second time. Does anything change? Why should nothing change on a correctly configured system?
+
+
