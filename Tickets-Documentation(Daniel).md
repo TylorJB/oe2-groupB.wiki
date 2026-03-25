@@ -201,12 +201,14 @@ Module directory structure
 <img width="776" height="213" alt="image" src="https://github.com/user-attachments/assets/924476b8-5c74-4be1-aec3-43f6577893d8" />
 
 Init.pp
+
 <img width="732" height="309" alt="image" src="https://github.com/user-attachments/assets/02100900-5fa4-4063-873e-ab3db0f47980" />
 
 Install.pp
 <img width="1089" height="677" alt="image" src="https://github.com/user-attachments/assets/efbe5163-b051-4d97-9e4e-365f32ebede8" />
 
 Including nagios on mgmt node
+
 <img width="388" height="123" alt="image" src="https://github.com/user-attachments/assets/7c94b854-3373-40db-837e-87b060a393c3" />
 
 Add nagios user
