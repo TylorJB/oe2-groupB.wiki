@@ -392,3 +392,71 @@ forwading is restored
 Logging on app-server is working
 <img width="645" height="57" alt="image" src="https://github.com/user-attachments/assets/02ea03e1-4088-4c7f-812e-b9df4e5f1b03" />
 
+# Lab 5.2 
+Task 1: Establish a working baseline before making changes
+
+<img width="1170" height="459" alt="image" src="https://github.com/user-attachments/assets/009dd4b7-ce9d-4e69-904f-f56c129b9732" />
+
+<img width="1388" height="266" alt="image" src="https://github.com/user-attachments/assets/23d22136-99dc-4a32-b0d3-0c825d5378b1" />
+
+Document the output of ls-la /etc/nagios4/. For each file and directory listed,
+identify: who owns it, what group owns it, and what the permissions mean in plain
+English.
+Does your current sudo puppet agent–test–noop produce any errors? If so, these
+must be resolved before proceeding.
+
+<img width="991" height="256" alt="image" src="https://github.com/user-attachments/assets/51e39c83-336d-4b27-8832-5516ac3107ad" />
+
+Fortigate bloking 
+
+<img width="1607" height="770" alt="image" src="https://github.com/user-attachments/assets/dfe17348-9e41-4c0c-ad43-a5f96603f8f0" />
+
+<img width="1902" height="559" alt="image" src="https://github.com/user-attachments/assets/3ef9827c-bd5d-463a-b4d0-012291d7ceae" />
+
+## Cause A: IP access restriction
+<img width="1299" height="913" alt="image" src="https://github.com/user-attachments/assets/233b77b4-3fd8-472d-b999-f21a1f852b34" />
+
+## Restrict Command Execution to Authenticated Users
+
+<img width="728" height="302" alt="image" src="https://github.com/user-attachments/assets/b8b102ed-3759-4ac1-bb9f-322d8067a264" />
+
+Enable Nagios Internal Authentication
+
+<img width="942" height="548" alt="image" src="https://github.com/user-attachments/assets/c1c0d527-67c3-422a-8bdd-e812c76dbe1e" />
+
+## Created admin user for nagios
+
+<img width="1033" height="145" alt="image" src="https://github.com/user-attachments/assets/c3543cae-25d3-4e06-95fe-4f8f928083a6" />
+
+permission error
+<img width="1143" height="282" alt="image" src="https://github.com/user-attachments/assets/5aef1fa6-4562-400a-bf0d-a517c9d894b0" />
+
+Adding ssh to nagios
+<img width="1160" height="683" alt="image" src="https://github.com/user-attachments/assets/3de48ac1-4ef4-4d16-a5b4-55f690d47dae" />
+
+
+<img width="1555" height="221" alt="image" src="https://github.com/user-attachments/assets/cd183b1c-ba4e-4536-9daa-47a7cb4e1a43" />
+
+<img width="1462" height="480" alt="image" src="https://github.com/user-attachments/assets/68d8224e-1c63-4f6d-b326-2866af048dbd" />
+
+
+<img width="1194" height="80" alt="image" src="https://github.com/user-attachments/assets/338778d1-ef7b-4e56-8cd3-bdc7f91b8c07" />
+
+1. Stop SSH on db-x (sudo systemctl stop ssh), wait 2–3 minutes, then check the
+Nagios web interface. What status does the SSH check show? Paste the relevant Nagios
+log line from /var/log/nagios4/nagios.log.
+2. Restart SSH on db-x and watch the log for the recovery notification. How many check
+cycles does it take before the status returns to OK? What does max_check_attempts
+=> 3 have to do with this?
+
+## Task 3: Verify your group domain resolves to your server
+Replace group-x with your actual group letter (a, b, c, d, or e)
+
+<img width="932" height="534" alt="image" src="https://github.com/user-attachments/assets/423572ac-8461-439f-bd66-34ed1a70b2cd" />
+
+## Task4:ConfigureApachewithyourgroupServerName
+
+<img width="915" height="228" alt="image" src="https://github.com/user-attachments/assets/f89f1ad6-ebc6-4093-b85b-229507516951" />
+
+
+
