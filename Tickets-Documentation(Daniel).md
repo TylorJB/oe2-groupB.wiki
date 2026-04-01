@@ -256,4 +256,41 @@ It is active and running
 The server has started and has been outputting logs
 3. Run the agent a second time. Does anything change? Why should nothing change on a correctly configured system?
 
+# Ticket 7 (Troubleshooting and Securing with HTTPS) (Lab 5.2)
+
+Nagios and apache error logs
+<img width="1086" height="453" alt="image" src="https://github.com/user-attachments/assets/c303be25-d5b7-435c-9094-10f25be5a0ae" />
+
+Nagios file permissions
+<img width="609" height="253" alt="image" src="https://github.com/user-attachments/assets/e3741756-8b3c-44ae-acd9-5d7db7b66f09" />
+
+States
+<img width="1027" height="530" alt="image" src="https://github.com/user-attachments/assets/5af06856-9e66-419b-9ed7-3376e8bd96c1" />
+
+Document the output of ls -la /etc/nagios4/. For each file and directory listed,
+identify: who owns it, what group owns it, and what the permissions mean in plain
+English.
+
+Does your current sudo puppet agent –test –noop produce any errors? If so, these
+must be resolved before proceeding.
+no
+
+Apache error log
+<img width="1096" height="233" alt="image" src="https://github.com/user-attachments/assets/7b5aac8d-3c51-4e21-a9a5-b91eb843baf9" />
+
+Nagios preflight checks
+<img width="888" height="503" alt="image" src="https://github.com/user-attachments/assets/589e5a35-49a8-413b-b6ff-24420cf6b3ab" />
+
+preflight with introduced error
+<img width="857" height="318" alt="image" src="https://github.com/user-attachments/assets/c2191e2a-ac55-4adb-b510-f48820eefe52" />
+
+Paste the output of dig group-x.op-bit.nz +short and curl -s ifconfig.me. Do
+the IP addresses match?
+<img width="444" height="58" alt="image" src="https://github.com/user-attachments/assets/f417e968-9829-49d9-a229-84876b228c9b" />
+
+Automated certificate renewal tests
+<img width="976" height="446" alt="image" src="https://github.com/user-attachments/assets/cf5b1746-3286-4cd9-97c9-2e3bebba96c7" />
+
+
+
 
