@@ -1,4 +1,4 @@
-# Ticket 1 (Update hostnames)
+# Ticket 1 (Update hostnames) (Lab 1.2b)
 
 This code reads in the user provided name and sets it as the hostname and adds it to the list of hosts as 127.0.1.1.
 <img width="578" height="394" alt="image" src="https://github.com/user-attachments/assets/50f07ed6-729e-4a6c-a232-090d17262b0c" />
@@ -12,7 +12,7 @@ This image shows the script being successfully run on our management vm.
 This image shows me verifying the host resolution by pinging the hostname and receiving a reply.
 <img width="475" height="222" alt="image" src="https://github.com/user-attachments/assets/6310e9fd-7970-40a8-8d2b-a4af8f0c7e05" />
 
-# Ticket 2 (Configuration Setup Management)
+# Ticket 2 (Configuration Setup Management) (Lab 2.2)
 
 This output verifies the version and codename of the management vm.
 <img width="559" height="104" alt="image" src="https://github.com/user-attachments/assets/72666545-e213-4fd7-b47a-825fceb47aff" />
@@ -113,11 +113,11 @@ This shows vim was reinstalled as per the puppet servers manafest
 This shows the agent running while all resources were already installed with nothing changed
 <img width="778" height="215" alt="image" src="https://github.com/user-attachments/assets/475d1b5e-cd91-407b-ba76-25dd92d9e17b" />
 
-# Ticket 3 (Creating Modules)
+# Ticket 3 (Creating Modules) (Lab 3.1)
 This image shows the message of the day being pulled and applied to the app agent
 <img width="1096" height="480" alt="image" src="https://github.com/user-attachments/assets/134b3477-dc9e-4ed2-87a8-fea914a63da1" />
 
-# Ticket 4 (Managing MariaDB)
+# Ticket 4 (Managing MariaDB) (Lab 4.1)
 
 Creating required paths and directories
 <img width="864" height="355" alt="image" src="https://github.com/user-attachments/assets/2074b785-ad86-47ad-90b1-78b320244bc0" />
@@ -192,7 +192,7 @@ Puppet features would you use to prevent this while still managing the config fi
 Puppet?
 the facts could be stored making a routine to change the max_connections during peak times.
 
-# Ticket 6 (Setting Up Nagios)
+# Ticket 6 (Setting Up Nagios) (Lab 5.1)
 
 Installing puppet nagios core
 <img width="868" height="417" alt="image" src="https://github.com/user-attachments/assets/28d7ab4c-3f64-4dbe-89a5-7884eeced8d6" />
