@@ -458,5 +458,65 @@ Replace group-x with your actual group letter (a, b, c, d, or e)
 
 <img width="915" height="228" alt="image" src="https://github.com/user-attachments/assets/f89f1ad6-ebc6-4093-b85b-229507516951" />
 
+# Ticket 6.1 (Week 6.1)
+## COmplete the host inventory
+### Verify current host state 
+
+MODPATH="/etc/puppetlabs/code/modules"
+# What nagios_host resources are already in config.pp?
+grep-A6 "nagios_host" $MODPATH/nagios/manifests/config.pp
+
+<img width="936" height="595" alt="image" src="https://github.com/user-attachments/assets/7fc692d8-23a4-4515-9657-04a16a8202a7" />
+
+
+# What has Puppet already written to the hosts file?
+cat /etc/nagios4/conf.d/ppt_hosts.cfg | grep "^define host" | head-10
+
+<img width="920" height="89" alt="image" src="https://github.com/user-attachments/assets/42a22e17-a17c-4a7c-9b8b-2b0dfde0f8dd" />
+
+
+# How many hosts does Nagios currently know about?
+sudo nagios4-v /etc/nagios4/nagios.cfg 2>&1 | grep "hosts defined"
+
+<img width="931" height="298" alt="image" src="https://github.com/user-attachments/assets/2c3bf169-1011-436c-97e0-9fe90317f7aa" />
+
+
+How many hosts are currently defined? List their names: Which hosts are missing from
+Nagios monitoring?
+db-b.oe2.org.nz
+mgmt-b.oe2.org.nz
+
+### Task 2: Add all four hosts to config.pp
+
+<img width="932" height="632" alt="image" src="https://github.com/user-attachments/assets/aa42dae1-8bdf-407c-ad78-be77f41fab59" />
+
+
+### Task3:RefactorwithaPuppetdefinedtype
+
+sudo nano $MODPATH/nagios/manifests/monitored_host.pp
+<img width="942" height="546" alt="image" src="https://github.com/user-attachments/assets/d0112f9e-d3ea-4f8f-9c8d-e8ee93318d2c" />
+
+<img width="946" height="153" alt="image" src="https://github.com/user-attachments/assets/eeca7215-32a6-450e-a7da-5ae9e5e85503" />
+
+Apply and verify:
+<img width="1796" height="534" alt="image" src="https://github.com/user-attachments/assets/6fd6b60f-2d78-4082-a049-59326940f62f" />
+
+<img width="957" height="214" alt="image" src="https://github.com/user-attachments/assets/85a5b57c-f908-49cb-b15e-1406813d9018" />
+
+<img width="1261" height="928" alt="image" src="https://github.com/user-attachments/assets/8f20ad0f-d24f-4906-a063-5dd863e006fc" />
+
+1. Document the output of sudo nagios4-v ...| grep “hosts defined”. How
+many hosts does Nagios now know about?
+All 5 hosts checked and the main 4 is there as well
+
+2. If you needed to change notification_interval to 15 minutes for all hosts, how
+manyfiles do you edit with the defined type approach vs the original four-block approach?
+
+Just update notification_interval once in monitored_host.pp and it applies to all hosts.
+1 file but 4 edits — you'd have to change it in each nagios_host block individually in config.pp.
+
+## Part 2: Host Groups
+## Task 4: Define host groups in config.pp
+
 
 
