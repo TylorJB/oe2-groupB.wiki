@@ -460,22 +460,22 @@ Replace group-x with your actual group letter (a, b, c, d, or e)
 
 # Ticket 6.1 (Week 6.1)
 ## COmplete the host inventory
-### Verify current host state 
+### Task 1: Verify current host state 
 
 MODPATH="/etc/puppetlabs/code/modules"
-# What nagios_host resources are already in config.pp?
+What nagios_host resources are already in config.pp?
 grep-A6 "nagios_host" $MODPATH/nagios/manifests/config.pp
 
 <img width="936" height="595" alt="image" src="https://github.com/user-attachments/assets/7fc692d8-23a4-4515-9657-04a16a8202a7" />
 
 
-# What has Puppet already written to the hosts file?
+What has Puppet already written to the hosts file?
 cat /etc/nagios4/conf.d/ppt_hosts.cfg | grep "^define host" | head-10
 
 <img width="920" height="89" alt="image" src="https://github.com/user-attachments/assets/42a22e17-a17c-4a7c-9b8b-2b0dfde0f8dd" />
 
 
-# How many hosts does Nagios currently know about?
+How many hosts does Nagios currently know about?
 
 sudo nagios4-v /etc/nagios4/nagios.cfg 2>&1 | grep "hosts defined"
 
