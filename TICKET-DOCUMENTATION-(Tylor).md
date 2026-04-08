@@ -516,7 +516,8 @@ Just update notification_interval once in monitored_host.pp and it applies to al
 1 file but 4 edits — you'd have to change it in each nagios_host block individually in config.pp.
 
 ## Part 2: Host Groups
-## Task 4: Define host groups in config.pp
+
+### Task 4: Define host groups in config.pp
 
 
 
