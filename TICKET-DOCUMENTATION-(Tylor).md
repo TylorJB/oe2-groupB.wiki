@@ -476,6 +476,7 @@ cat /etc/nagios4/conf.d/ppt_hosts.cfg | grep "^define host" | head-10
 
 
 # How many hosts does Nagios currently know about?
+
 sudo nagios4-v /etc/nagios4/nagios.cfg 2>&1 | grep "hosts defined"
 
 <img width="931" height="298" alt="image" src="https://github.com/user-attachments/assets/2c3bf169-1011-436c-97e0-9fe90317f7aa" />
