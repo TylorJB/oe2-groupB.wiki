@@ -520,5 +520,57 @@ Just update notification_interval once in monitored_host.pp and it applies to al
 
 ### Task 4: Define host groups in config.pp
 
+<img width="1611" height="665" alt="image" src="https://github.com/user-attachments/assets/3419d99a-9c68-4678-a1a8-9b03066d5d95" />
 
+<img width="1297" height="511" alt="image" src="https://github.com/user-attachments/assets/213fc302-b3c5-4e26-bd25-d3c531dd596b" />
+
+<img width="1328" height="487" alt="image" src="https://github.com/user-attachments/assets/22ea1837-2e6b-4e87-8fdf-e058861a2374" />
+
+<img width="1208" height="141" alt="image" src="https://github.com/user-attachments/assets/d7a2f185-7b7b-4cdc-9708-c7d709d958bf" />
+
+ Does the Nagios-generated syntax
+match what you specified in Puppet? What is the difference between the Puppet DSL
+representation and the Nagios configuration file syntax?
+
+The difference is just syntax format:
+
+Puppet DSL uses => assignment inside { } blocks with a resource title as the key
+Nagios config uses plain key value pairs (no =>, no commas) inside define hostgroup { } blocks
+
+## Part 3: Service Checks
+
+### Task 5: Pre-test all check plugins before declaring them in Puppet
+
+# Test SSH check against each host
+sudo-u nagios /usr/lib/nagios/plugins/check_ssh db-x.oe2.org.nz
+sudo-u nagios /usr/lib/nagios/plugins/check_ssh app-x.oe2.org.nz
+sudo-u nagios /usr/lib/nagios/plugins/check_ssh backup-x.oe2.org.nz
+
+<img width="927" height="284" alt="image" src="https://github.com/user-attachments/assets/a33ed735-c372-40c5-9b9a-3d2cbb0915d6" />
+
+
+# Test TCP port check for MariaDB (port 3306)
+sudo-u nagios /usr/lib/nagios/plugins/check_tcp-H db-x.oe2.org.nz-p 3306
+
+Error. Cant connect remotely
+<img width="945" height="119" alt="image" src="https://github.com/user-attachments/assets/caf0e1d6-8390-4a46-8679-be76117232fd" />
+
+
+<img width="932" height="113" alt="image" src="https://github.com/user-attachments/assets/21877de6-e384-46fc-8b0f-4e1dc5e9ef6e" />
+
+
+# Test HTTP check against the Nagios web interface on mgmt-x
+sudo-u nagios /usr/lib/nagios/plugins/check_http \-H mgmt-x.oe2.org.nz-u /nagios4/-S-p 443
+
+<img width="941" height="117" alt="image" src="https://github.com/user-attachments/assets/7af86c61-4aac-4878-aa2e-b4d587163080" />
+
+
+
+
+# Test the MariaDB-specific plugin (requires credentials-- see below)
+sudo-u nagios /usr/lib/nagios/plugins/check_mysql \--help | head-20
+
+<img width="897" height="515" alt="image" src="https://github.com/user-attachments/assets/494a4cb2-d561-426b-aa24-f469c0963df1" />
+
+## Task 6: Define the SSH service check
 
