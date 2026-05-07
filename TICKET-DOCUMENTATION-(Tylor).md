@@ -574,3 +574,12 @@ sudo-u nagios /usr/lib/nagios/plugins/check_mysql \--help | head-20
 
 ## Task 6: Define the SSH service check
 
+# Lab 7.2 Remote Nagios Checks via Puppet
+Task 1: Identify the correct disk device on each agent node
+
+<img width="911" height="353" alt="image" src="https://github.com/user-attachments/assets/d7298f84-7868-4c2c-89a3-fa477dba7d49" />
+
+Task2:Create the nrpe module directory structure
+
+<img width="900" height="169" alt="image" src="https://github.com/user-attachments/assets/3c7c51bf-b1a5-4fd1-a216-d31f030a40f0" />
+
