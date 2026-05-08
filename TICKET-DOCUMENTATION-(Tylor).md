@@ -583,3 +583,25 @@ Task2:Create the nrpe module directory structure
 
 <img width="900" height="169" alt="image" src="https://github.com/user-attachments/assets/3c7c51bf-b1a5-4fd1-a216-d31f030a40f0" />
 
+Task 3: Write the install class
+
+<img width="898" height="487" alt="image" src="https://github.com/user-attachments/assets/310fae1c-32db-42fd-9bb8-537ebacf0d38" />
+
+Task 4:Create the NRPE ERB configuration template
+Step1:Downloadthebaseconfigurationfile
+
+<img width="933" height="824" alt="image" src="https://github.com/user-attachments/assets/70618f03-3592-40db-9931-db09b1380187" />
+
+Step 2: Inspect the base file before modifying it
+
+<img width="939" height="770" alt="image" src="https://github.com/user-attachments/assets/15d383f7-509e-4a89-a525-d883b6b3c7de" />
+
+Step 3: Copy the file into the module and convert it to a template
+done
+
+Step 4: Validate your template
+
+<img width="945" height="786" alt="image" src="https://github.com/user-attachments/assets/e8439a8d-b227-4c2b-b2fc-39485fe3c04a" />
+
+Task 5: Write the config class
+
