@@ -605,3 +605,40 @@ Step 4: Validate your template
 
 Task 5: Write the config class
 
+<img width="870" height="575" alt="image" src="https://github.com/user-attachments/assets/64447c34-7885-4f81-8a18-7e5288b6a63f" />
+
+Task 6:Write the service class
+
+<img width="805" height="317" alt="image" src="https://github.com/user-attachments/assets/97bec7ce-f409-4132-9ff1-858a3e47c72e" />
+
+
+Task 7: Write init.pp
+
+<img width="884" height="396" alt="image" src="https://github.com/user-attachments/assets/156569b1-3a2b-4302-91d1-6b248b6ad83c" />
+
+Task 8: Apply the nrpe module to the agent nodes
+
+<img width="920" height="626" alt="image" src="https://github.com/user-attachments/assets/a715aca9-a0b2-4016-9fed-250de67dd382" />
+
+ Part 2:Test NRPE Connectivity Before Configuring Nagios
+
+<img width="938" height="731" alt="image" src="https://github.com/user-attachments/assets/a5c67243-f072-42da-acd4-bd0f41bc558c" />
+
+Task 10: Test each NRPE command from mgmt-b
+
+<img width="937" height="452" alt="image" src="https://github.com/user-attachments/assets/b48a463d-d152-47aa-ac12-bebf3115f955" />
+
+ Part 3: Add NRPE Service Checks to the Nagios Module
+
+Task 11: Add the NRPE host group and service checks to config.pp
+
+<img width="1500" height="791" alt="image" src="https://github.com/user-attachments/assets/0dd33c88-e12f-42a9-a29b-095d1764abdd" />
+
+<img width="940" height="720" alt="image" src="https://github.com/user-attachments/assets/bb20bc94-bb55-4faf-8b20-6f060e87e332" />
+
+<img width="850" height="797" alt="image" src="https://github.com/user-attachments/assets/0104940f-75ae-4300-b42c-55e8bdfafd40" />
+
+Task 12: Apply and validate the full Nagios configuration
+
+<img width="940" height="925" alt="image" src="https://github.com/user-attachments/assets/d5945fe5-a8a4-4071-902b-a9b53394adf1" />
+
