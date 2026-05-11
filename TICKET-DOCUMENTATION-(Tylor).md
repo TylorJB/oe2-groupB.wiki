@@ -712,5 +712,10 @@ Task 11:Add nagios_contact and nagios_contact group to nagios/config.pp
 
 Task 12: Update service resources to use slack group
 
+<img width="930" height="526" alt="image" src="https://github.com/user-attachments/assets/e7865c87-010a-475c-a3ef-e39f79449877" />
 
+ Part 4: Test the Notifications End-to-End
 
+Task 13: Verify the plugin works from the nagios user’s context
+
+Task 14: Trigger a real Nagios notification by forcing a check failure
