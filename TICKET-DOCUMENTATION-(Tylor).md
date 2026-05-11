@@ -718,4 +718,11 @@ Task 12: Update service resources to use slack group
 
 Task 13: Verify the plugin works from the nagios user’s context
 
+<img width="490" height="193" alt="image" src="https://github.com/user-attachments/assets/14e845c3-ca8d-4b37-8663-a4ad526588c6" />
+
+
+<img width="933" height="923" alt="image" src="https://github.com/user-attachments/assets/79f0ab93-2427-4550-aa36-014d2ca1a897" />
+
+
 Task 14: Trigger a real Nagios notification by forcing a check failure
+
