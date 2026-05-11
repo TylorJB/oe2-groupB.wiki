@@ -670,4 +670,8 @@ Now run a manual test
 
 Part 2: Build the Puppet Slack Module
 
+Task 4: Create the module directory structure
+
+<img width="740" height="160" alt="image" src="https://github.com/user-attachments/assets/2c615372-8d16-4929-975e-f195f67395e4" />
+
 
