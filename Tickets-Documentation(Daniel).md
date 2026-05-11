@@ -291,6 +291,7 @@ the IP addresses match?
 Automated certificate renewal tests
 <img width="976" height="446" alt="image" src="https://github.com/user-attachments/assets/cf5b1746-3286-4cd9-97c9-2e3bebba96c7" />
 
+# Ticket 11 (Metric-Based Monitoring with Prometheus & Grafana) (Lab 10.1)
 
-
-
+Download and unpack Prometheus
+<img width="1699" height="956" alt="image" src="https://github.com/user-attachments/assets/9fdde7bb-ca9d-4269-b22c-1ca600088c27" />
