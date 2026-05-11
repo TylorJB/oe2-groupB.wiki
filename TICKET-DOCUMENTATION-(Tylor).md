@@ -642,3 +642,32 @@ Task 12: Apply and validate the full Nagios configuration
 
 <img width="940" height="925" alt="image" src="https://github.com/user-attachments/assets/d5945fe5-a8a4-4071-902b-a9b53394adf1" />
 
+Lab 9.1 ( Nagios notfications via slack )
+
+Part 1: Prepare the Slack Plugin
+
+Task 1: Set up the Slack plugin on the Nagios server
+
+<img width="926" height="505" alt="image" src="https://github.com/user-attachments/assets/caa1c7ac-0be1-4720-ac62-43ba1b17cd9e" />
+
+Task 2: Configure the plugin with the workspace credentials
+
+<img width="933" height="696" alt="image" src="https://github.com/user-attachments/assets/2827bc01-015c-498d-9370-fae89f764ffd" />
+
+Task 3: Test the plugin manually before deploying via Puppet
+
+First install the required Perl dependencies on mgmt-x:
+<img width="924" height="630" alt="image" src="https://github.com/user-attachments/assets/e3b05013-4cff-4e3d-9b2c-fada8f78ea63" />
+
+Now run a manual test
+
+<img width="915" height="129" alt="image" src="https://github.com/user-attachments/assets/63293b58-89b6-45ce-ab0e-5481e0e61eb7" />
+
+<img width="944" height="708" alt="image" src="https://github.com/user-attachments/assets/aea50779-1ad9-46dd-bf6f-fa1249ecb7c2" />
+
+<img width="555" height="157" alt="image" src="https://github.com/user-attachments/assets/8c4fae81-a808-41cf-a5ba-136a0832849b" />
+
+
+Part 2: Build the Puppet Slack Module
+
+
