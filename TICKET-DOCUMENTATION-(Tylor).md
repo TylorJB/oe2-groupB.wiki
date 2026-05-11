@@ -642,7 +642,7 @@ Task 12: Apply and validate the full Nagios configuration
 
 <img width="940" height="925" alt="image" src="https://github.com/user-attachments/assets/d5945fe5-a8a4-4071-902b-a9b53394adf1" />
 
-Lab 9.1 ( Nagios notfications via slack )
+# Lab 9.1 ( Nagios notfications via slack )
 
 Part 1: Prepare the Slack Plugin
 
