@@ -674,4 +674,39 @@ Task 4: Create the module directory structure
 
 <img width="740" height="160" alt="image" src="https://github.com/user-attachments/assets/2c615372-8d16-4929-975e-f195f67395e4" />
 
+Task 5: Place the configured plug in file in the module
+
+<img width="928" height="102" alt="image" src="https://github.com/user-attachments/assets/3766f59c-6f02-4e25-9e8b-36d7709dc096" />
+
+Task 6: Write install.pp
+
+<img width="871" height="529" alt="image" src="https://github.com/user-attachments/assets/7f4d9f90-6255-4b24-b8aa-cd0007b8af4f" />
+
+Task 7: Write config.pp — the Nagios command definitions
+
+<img width="798" height="427" alt="image" src="https://github.com/user-attachments/assets/0b90aba3-9046-4973-ae4c-e21cc2aa0072" />
+
+Task 8: Create the ERB template for command definitions
+
+<img width="935" height="404" alt="image" src="https://github.com/user-attachments/assets/059a52b0-0dba-4aa2-99da-ae13a5a434ec" />
+
+<img width="764" height="103" alt="image" src="https://github.com/user-attachments/assets/bc1999ef-964f-477c-8092-490cb891f887" />
+
+Task 9: Write init.pp
+
+<img width="800" height="295" alt="image" src="https://github.com/user-attachments/assets/dfa9540e-560e-47ee-96c1-85e6db4d699e" />
+
+Task 10:Apply the nagios_slack module to mgmt-b
+
+added slack to site.pp
+
+<img width="822" height="562" alt="image" src="https://github.com/user-attachments/assets/7dcc1379-70bd-47a3-aaa9-79a1f60274c2" />
+
+<img width="930" height="521" alt="image" src="https://github.com/user-attachments/assets/1566fb5f-74ee-4090-ba3a-565c73398adb" />
+
+ Part 3: Create the Slack Contact in Nagios
+
+Task 11:Add nagios_contact and nagios_contact group to nagios/config.pp
+
+
 
