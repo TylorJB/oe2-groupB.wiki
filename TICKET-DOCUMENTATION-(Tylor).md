@@ -708,5 +708,9 @@ added slack to site.pp
 
 Task 11:Add nagios_contact and nagios_contact group to nagios/config.pp
 
+<img width="851" height="887" alt="image" src="https://github.com/user-attachments/assets/05960b6b-e91d-4121-8ab7-a54be96a9946" />
+
+Task 12: Update service resources to use slack group
+
 
 
