@@ -295,3 +295,40 @@ Automated certificate renewal tests
 
 Download and unpack Prometheus
 <img width="1699" height="956" alt="image" src="https://github.com/user-attachments/assets/9fdde7bb-ca9d-4269-b22c-1ca600088c27" />
+
+Prometheus.yml
+<img width="737" height="595" alt="image" src="https://github.com/user-attachments/assets/92ff07cf-8dca-4909-9d45-e48b5d95e9ce" />
+
+Install Prometheus as a service
+<img width="1064" height="164" alt="image" src="https://github.com/user-attachments/assets/1d3ca563-0ce7-49cc-886d-0c40e617adf5" />
+
+Prometheus unit file
+<img width="685" height="364" alt="image" src="https://github.com/user-attachments/assets/689a6006-3788-4012-86f7-e76507bf8769" />
+
+1. Paste the output of systemctl status prometheus. Is Active green and running?
+<img width="1698" height="329" alt="image" src="https://github.com/user-attachments/assets/8c16fd81-a06d-47c0-809c-d506a54900ea" />
+
+2. What does the journal line “Server is ready to receive web requests” indicate? Why does Prometheus emit this after the TSDB is loaded?
+It indicates that the database is ready to be populated by the servers over an HTTP request.
+
+Prometheus request graph
+<img width="1088" height="759" alt="image" src="https://github.com/user-attachments/assets/d7f3f29a-10ee-4fa8-9df8-0be16eb28445" />
+
+Get Prometheus node exporter
+<img width="1696" height="630" alt="image" src="https://github.com/user-attachments/assets/a5edae4d-ed99-45c1-9a99-fdf6a3a5b059" />
+
+Copy the binary
+<img width="494" height="62" alt="image" src="https://github.com/user-attachments/assets/1d801868-04fa-4fe5-8b15-40e1ccce9f40" />
+
+Create a dedicated user
+<img width="1115" height="42" alt="image" src="https://github.com/user-attachments/assets/b25131a2-7812-4d12-bdbf-53f07ae81b3b" />
+
+Allow the port through the firewall
+<img width="702" height="62" alt="image" src="https://github.com/user-attachments/assets/88ee6ffe-eb39-4d1d-a4a0-fb4bb6ec24a1" />
+
+Node node-exporter.service file
+<img width="412" height="339" alt="image" src="https://github.com/user-attachments/assets/84916b9b-fc4d-4aec-87f8-9bfa787ba747" />
+
+Reload service
+<img width="1508" height="479" alt="image" src="https://github.com/user-attachments/assets/a80e16ab-8776-4417-afd6-74ad326ae852" />
+
