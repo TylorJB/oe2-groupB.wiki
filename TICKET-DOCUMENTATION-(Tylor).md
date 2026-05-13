@@ -457,7 +457,7 @@ Task4:ConfigureApachewithyourgroupServerName
 
 <img width="915" height="228" alt="image" src="https://github.com/user-attachments/assets/f89f1ad6-ebc6-4093-b85b-229507516951" />
 
-# Ticket 6.1 (Week 6.1)
+# Lab 6.1 (Week 6.1)
 COmplete the host inventory
 Task 1: Verify current host state 
 
