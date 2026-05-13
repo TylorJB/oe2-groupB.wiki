@@ -85,11 +85,11 @@ Create the Environment File
 
 <img width="510" height="123" alt="image" src="https://github.com/user-attachments/assets/8db6636e-361b-4ca7-a1e3-885b2d459672" />
 
-### Write the Production Unit File:
+Write the Production Unit File:
 
 <img width="512" height="564" alt="image" src="https://github.com/user-attachments/assets/f71c0904-8d20-4021-8f41-e7e0796af7db" />
 
-### Enable, start and verify the service:
+Enable, start and verify the service:
 
 <img width="910" height="462" alt="image" src="https://github.com/user-attachments/assets/059a8174-25a2-4822-b4ec-ca796a4cced0" />
 
@@ -104,7 +104,7 @@ The image is above.
 * CGroup - /system.slice/diskmon.service
 * Log lines - log lines containing backup-b.
 
-### Test the restart policy
+Test the restart policy
 
 <img width="942" height="382" alt="image" src="https://github.com/user-attachments/assets/97ae90ec-b947-4f3f-b97c-d54506cd73dd" />
 
@@ -122,7 +122,7 @@ Restart on failure: Service exits with a non-zero exit code, is killed by a sign
 
 RestartSec=10s tells systemd to wait 10 seconds before attempting to restart the service after it stops.
 
-## Mastering journalctl
+Mastering journalctl
 Working through some exercises.
 <img width="919" height="709" alt="image" src="https://github.com/user-attachments/assets/7e85f13c-6770-441d-a688-baa86abf9b5e" />
 
@@ -167,7 +167,7 @@ Remove scripts, directories and config files.
 <img width="795" height="284" alt="image" src="https://github.com/user-attachments/assets/5bf6d526-3c35-4ce6-b27e-0a0e333f423a" />
 
 # Ticket 2.2 (sub ticket)
-## Install the Puppet Agent on the db-b server.
+Install the Puppet Agent on the db-b server.
 
 <img width="485" height="218" alt="image" src="https://github.com/user-attachments/assets/08c3185a-50c8-4eec-9e54-c5853adef5a7" />
 
@@ -296,27 +296,27 @@ On mgmt-x, what is the current rsyslog version?
 Is rsyslog already listening on any ports? Run sudo ss -ulnp | grep rsyslog and
 paste the output. (Expected: nothing — it does not yet listen for remote logs.)
 
-## Write init.pp — the module entry point
+Write init.pp — the module entry point
 
 <img width="619" height="30" alt="image" src="https://github.com/user-attachments/assets/e6ad8dbc-98a8-4ec9-9d2f-37fd284c549a" />
 
 <img width="830" height="249" alt="image" src="https://github.com/user-attachments/assets/1fd3fffd-fce1-48d8-b7ca-e99007a4c03f" />
 
-## Write config.pp
+Write config.pp
 
 <img width="595" height="26" alt="image" src="https://github.com/user-attachments/assets/4d8287c2-455f-40ca-841c-88ed261d95ad" />
 
 
 <img width="826" height="755" alt="image" src="https://github.com/user-attachments/assets/698cf9cf-7d0b-460a-9352-39acce0589a6" />
 
-## Write service.pp
+Write service.pp
 sudo nano $MODPATH/logging/manifests/service.pp
 
 <img width="599" height="30" alt="image" src="https://github.com/user-attachments/assets/8a3956e8-4d5e-4b54-9f02-8737df5a4350" />
 
 <img width="800" height="221" alt="image" src="https://github.com/user-attachments/assets/b99289d2-f770-4df5-a118-ee6f494c170e" />
 
-## Write the rsyslog ERB template
+Write the rsyslog ERB template
 
 <img width="609" height="37" alt="image" src="https://github.com/user-attachments/assets/310df33f-77e8-4d6f-8a90-c1b3fc5ecb60" />
 
@@ -331,7 +331,7 @@ hostname resolvable without requiring a DNS server?
 3. Why is TCP preferred over UDP for log forwarding in a monitoring context? What
 happens to UDP log messages if the server is temporarily unavailable?
 
-## Add the module to site.pp via the common class
+Add the module to site.pp via the common class
 <img width="718" height="204" alt="image" src="https://github.com/user-attachments/assets/484ed758-8196-42a7-8c92-6a350fe5e941" />
 
 Apply to mgmt-x first, then all agents
@@ -340,7 +340,7 @@ Apply to mgmt-x first, then all agents
 
 <img width="582" height="99" alt="image" src="https://github.com/user-attachments/assets/616c5a68-c8b8-4358-988f-4e0fab056958" />
 
-## 7: Apply to mgmt-x first, then all agents
+7: Apply to mgmt-x first, then all agents
 
 <img width="938" height="444" alt="image" src="https://github.com/user-attachments/assets/cc1e0fc8-c784-4ba6-b3bc-511666796e7f" />
 
@@ -348,7 +348,7 @@ Apply to mgmt-x first, then all agents
 
 <img width="951" height="426" alt="image" src="https://github.com/user-attachments/assets/69a63884-de39-4dc8-9ad2-9aa70dfc2ccd" />
 
-## Verify live log forwarding between nodes
+Verify live log forwarding between nodes
 testing for a log on db server but permission denied 
 <img width="753" height="202" alt="image" src="https://github.com/user-attachments/assets/e448ae2f-88b7-4dba-ab02-4200bfd1dd4d" />
 
@@ -372,9 +372,7 @@ count how many distinct program logs have arrived from each host
 <img width="852" height="202" alt="image" src="https://github.com/user-attachments/assets/de982565-ce4d-4e0b-8efe-06e2a82ea3cf" />
 
 
-
-
-## Interpreting Aggregated Logs
+Interpreting Aggregated Logs
 Show last 5 log entries from across all hosts
 <img width="927" height="140" alt="image" src="https://github.com/user-attachments/assets/4de0b673-db8a-4dd8-9d29-26c6a61770db" />
 
@@ -414,10 +412,10 @@ Fortigate bloking
 
 <img width="1902" height="559" alt="image" src="https://github.com/user-attachments/assets/3ef9827c-bd5d-463a-b4d0-012291d7ceae" />
 
-## Cause A: IP access restriction
+Cause A: IP access restriction
 <img width="1299" height="913" alt="image" src="https://github.com/user-attachments/assets/233b77b4-3fd8-472d-b999-f21a1f852b34" />
 
-## Restrict Command Execution to Authenticated Users
+Restrict Command Execution to Authenticated Users
 
 <img width="728" height="302" alt="image" src="https://github.com/user-attachments/assets/b8b102ed-3759-4ac1-bb9f-322d8067a264" />
 
@@ -425,7 +423,7 @@ Enable Nagios Internal Authentication
 
 <img width="942" height="548" alt="image" src="https://github.com/user-attachments/assets/c1c0d527-67c3-422a-8bdd-e812c76dbe1e" />
 
-## Created admin user for nagios
+Created admin user for nagios
 
 <img width="1033" height="145" alt="image" src="https://github.com/user-attachments/assets/c3543cae-25d3-4e06-95fe-4f8f928083a6" />
 
@@ -450,18 +448,18 @@ log line from /var/log/nagios4/nagios.log.
 cycles does it take before the status returns to OK? What does max_check_attempts
 => 3 have to do with this?
 
-## Task 3: Verify your group domain resolves to your server
+Task 3: Verify your group domain resolves to your server
 Replace group-x with your actual group letter (a, b, c, d, or e)
 
 <img width="932" height="534" alt="image" src="https://github.com/user-attachments/assets/423572ac-8461-439f-bd66-34ed1a70b2cd" />
 
-## Task4:ConfigureApachewithyourgroupServerName
+Task4:ConfigureApachewithyourgroupServerName
 
 <img width="915" height="228" alt="image" src="https://github.com/user-attachments/assets/f89f1ad6-ebc6-4093-b85b-229507516951" />
 
 # Ticket 6.1 (Week 6.1)
-## COmplete the host inventory
-### Task 1: Verify current host state 
+COmplete the host inventory
+Task 1: Verify current host state 
 
 MODPATH="/etc/puppetlabs/code/modules"
 What nagios_host resources are already in config.pp?
@@ -488,12 +486,12 @@ Nagios monitoring?
 db-b.oe2.org.nz
 mgmt-b.oe2.org.nz
 
-### Task 2: Add all four hosts to config.pp
+Task 2: Add all four hosts to config.pp
 
 <img width="932" height="632" alt="image" src="https://github.com/user-attachments/assets/aa42dae1-8bdf-407c-ad78-be77f41fab59" />
 
 
-### Task3:RefactorwithaPuppetdefinedtype
+Task3:RefactorwithaPuppetdefinedtype
 
 sudo nano $MODPATH/nagios/manifests/monitored_host.pp
 <img width="942" height="546" alt="image" src="https://github.com/user-attachments/assets/d0112f9e-d3ea-4f8f-9c8d-e8ee93318d2c" />
@@ -517,9 +515,9 @@ manyfiles do you edit with the defined type approach vs the original four-block 
 Just update notification_interval once in monitored_host.pp and it applies to all hosts.
 1 file but 4 edits — you'd have to change it in each nagios_host block individually in config.pp.
 
-## Part 2: Host Groups
+Part 2: Host Groups
 
-### Task 4: Define host groups in config.pp
+Task 4: Define host groups in config.pp
 
 <img width="1611" height="665" alt="image" src="https://github.com/user-attachments/assets/3419d99a-9c68-4678-a1a8-9b03066d5d95" />
 
@@ -538,11 +536,11 @@ The difference is just syntax format:
 Puppet DSL uses => assignment inside { } blocks with a resource title as the key
 Nagios config uses plain key value pairs (no =>, no commas) inside define hostgroup { } blocks
 
-## Part 3: Service Checks
+Part 3: Service Checks
 
-### Task 5: Pre-test all check plugins before declaring them in Puppet
+Task 5: Pre-test all check plugins before declaring them in Puppet
 
-# Test SSH check against each host
+Test SSH check against each host
 sudo-u nagios /usr/lib/nagios/plugins/check_ssh db-x.oe2.org.nz
 sudo-u nagios /usr/lib/nagios/plugins/check_ssh app-x.oe2.org.nz
 sudo-u nagios /usr/lib/nagios/plugins/check_ssh backup-x.oe2.org.nz
@@ -550,7 +548,7 @@ sudo-u nagios /usr/lib/nagios/plugins/check_ssh backup-x.oe2.org.nz
 <img width="927" height="284" alt="image" src="https://github.com/user-attachments/assets/a33ed735-c372-40c5-9b9a-3d2cbb0915d6" />
 
 
-# Test TCP port check for MariaDB (port 3306)
+Test TCP port check for MariaDB (port 3306)
 sudo-u nagios /usr/lib/nagios/plugins/check_tcp-H db-x.oe2.org.nz-p 3306
 
 Error. Cant connect remotely
@@ -560,7 +558,7 @@ Error. Cant connect remotely
 <img width="932" height="113" alt="image" src="https://github.com/user-attachments/assets/21877de6-e384-46fc-8b0f-4e1dc5e9ef6e" />
 
 
-# Test HTTP check against the Nagios web interface on mgmt-x
+Test HTTP check against the Nagios web interface on mgmt-x
 sudo-u nagios /usr/lib/nagios/plugins/check_http \-H mgmt-x.oe2.org.nz-u /nagios4/-S-p 443
 
 <img width="941" height="117" alt="image" src="https://github.com/user-attachments/assets/7af86c61-4aac-4878-aa2e-b4d587163080" />
@@ -568,12 +566,12 @@ sudo-u nagios /usr/lib/nagios/plugins/check_http \-H mgmt-x.oe2.org.nz-u /nagios
 
 
 
-# Test the MariaDB-specific plugin (requires credentials-- see below)
+Test the MariaDB-specific plugin (requires credentials-- see below)
 sudo-u nagios /usr/lib/nagios/plugins/check_mysql \--help | head-20
 
 <img width="897" height="515" alt="image" src="https://github.com/user-attachments/assets/494a4cb2-d561-426b-aa24-f469c0963df1" />
 
-## Task 6: Define the SSH service check
+Task 6: Define the SSH service check
 
 # Lab 7.2 Remote Nagios Checks via Puppet
 Task 1: Identify the correct disk device on each agent node
