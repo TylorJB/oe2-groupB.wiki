@@ -166,7 +166,7 @@ Remove scripts, directories and config files.
 
 <img width="795" height="284" alt="image" src="https://github.com/user-attachments/assets/5bf6d526-3c35-4ce6-b27e-0a0e333f423a" />
 
-# Ticket 2.2 (sub ticket)
+# Lab 2.2 (sub ticket)
 Install the Puppet Agent on the db-b server.
 
 <img width="485" height="218" alt="image" src="https://github.com/user-attachments/assets/08c3185a-50c8-4eec-9e54-c5853adef5a7" />
@@ -186,7 +186,7 @@ Configue the db-b Agent
 <img width="576" height="351" alt="image" src="https://github.com/user-attachments/assets/79da72cc-fa3b-43c7-8050-c2dacdb9d09d" />
 
 
-# Ticket 3.1 ( Creating Modules )
+# Lab 3.1 ( Creating Modules )
 
 On mgmt-x: confirm Puppet server is running
 sudo systemctl status puppetserver | head -5
