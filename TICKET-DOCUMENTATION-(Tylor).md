@@ -1,6 +1,6 @@
 Tylor's ticket documentation
 
-# Ticket 2.1 (Week 2 ticket 1)
+# Lab 2.1 (Week 2 ticket 1)
 Write the script
 Create a simple shell script
 
