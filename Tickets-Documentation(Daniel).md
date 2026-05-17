@@ -332,3 +332,28 @@ Node node-exporter.service file
 Reload service
 <img width="1508" height="479" alt="image" src="https://github.com/user-attachments/assets/a80e16ab-8776-4417-afd6-74ad326ae852" />
 
+Updated prometheus.yml with node_exporter task
+<img width="772" height="527" alt="image" src="https://github.com/user-attachments/assets/159d5424-cfcd-4b04-807c-e54af3500f5c" />
+
+New endpoint on Prometheus
+<img width="1027" height="464" alt="image" src="https://github.com/user-attachments/assets/6554759c-86a9-4409-8242-a13e5bfdac4b" />
+
+Free disk space, in bytes, per filesystem
+<img width="957" height="886" alt="image" src="https://github.com/user-attachments/assets/eee5f900-5664-4823-9c16-56e2ac0813a6" />
+
+1-minute load average
+<img width="953" height="761" alt="image" src="https://github.com/user-attachments/assets/9717f813-7a61-48ac-8fa1-be36b287262a" />
+
+How long has the host been up?
+<img width="959" height="767" alt="image" src="https://github.com/user-attachments/assets/f13fcf3f-f027-4c06-b87c-dfcd627e1744" />
+
+1. Paste a screenshot of the Targets page showing both jobs as UP
+<img width="971" height="487" alt="image" src="https://github.com/user-attachments/assets/7d028a5c-ffcb-4d59-927a-c416caf47c04" />
+
+2. Run node_load1 in the Graph tab and paste a screenshot of the resulting plot. What
+Does “load average” actually measure on Linux?
+It shows the system's resource demand, with the value 1.0 being at capacity for a single core and anything higher being over capacity.
+
+3. Why does Prometheus separate the exporter from the Prometheus server? What’s
+the advantage of putting the metric generation in a separate process?
+mainly separation of concerns. If the exporter crashes, the server will keep running.
