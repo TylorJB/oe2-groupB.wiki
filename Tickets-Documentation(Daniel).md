@@ -21,6 +21,7 @@ This file shows the configure hostnames so the server can resolve the other serv
 <img width="443" height="217" alt="image" src="https://github.com/user-attachments/assets/623142b5-05c4-4270-9fe3-78ffcedc2094" />
 
 This shows the updated hostname and verified hostname
+
 <img width="265" height="79" alt="image" src="https://github.com/user-attachments/assets/dd6f3dda-fa03-42dd-bcd9-c131be45f185" />
 
 These tests prove connectivity between servers.
@@ -357,3 +358,60 @@ It shows the system's resource demand, with the value 1.0 being at capacity for 
 3. Why does Prometheus separate the exporter from the Prometheus server? What’s
 the advantage of putting the metric generation in a separate process?
 mainly separation of concerns. If the exporter crashes, the server will keep running.
+
+rule1.yml
+<img width="1098" height="613" alt="image" src="https://github.com/user-attachments/assets/d3d07f5c-4986-46af-9f76-52291fcb2891" />
+
+rule2.yml
+<img width="1107" height="619" alt="image" src="https://github.com/user-attachments/assets/719c7028-d690-44bf-9305-6af243b12686" />
+
+Lint rule files
+<img width="762" height="184" alt="image" src="https://github.com/user-attachments/assets/3a84bbfc-8f2a-46da-8b0f-5e8245a16295" />
+
+Rules uncommented from prometheus.yml file
+<img width="551" height="282" alt="image" src="https://github.com/user-attachments/assets/1774f7b4-82de-4183-a87b-1e4ae16bd6a2" />
+
+After matching the names of the files with the names in the prometheus.yml file, the rules now show on the Prometheus alerts dashboard.
+<img width="819" height="366" alt="image" src="https://github.com/user-attachments/assets/a2e1d026-d1bb-434b-9c7c-526eddbdbe5e" />
+
+rule pending after stopping node-exporter
+<img width="1133" height="347" alt="image" src="https://github.com/user-attachments/assets/e35d9ca1-2c3e-4777-9366-eb9be1cf6376" />
+
+Alert firing after the rule is pending for a minute
+<img width="1134" height="357" alt="image" src="https://github.com/user-attachments/assets/02257691-37a5-4718-a9ee-b28b10689e3c" />
+
+1. Take three screenshots of the Alerts page: one with InstanceDown Inactive, one with it Pending, and one with it Firing.
+As above
+2. What is the purpose of the for: duration? What would happen if you set for: 0s?
+If it were at a threshold of 0 seconds, any minor temporary issue or outage would alert the dev team. allowing for time to pass means the issue is persistent and isn't a temporary issue.
+3. InstanceDown fires after one minute; HighCPUUsage in the reference examples fires after ten minutes. Why are these durations different? What’s the principle for picking a for: value?
+In this instance, high cpu usage may be common for extended durations of time due to processes such as backing up and restoring. But as mentioned before, prolonged durations of this could be evidence of an issue. A reasonable threshold needs to be set, depending on the expected amount of time regular operation may peak this value.
+
+Get grafana
+<img width="1133" height="957" alt="image" src="https://github.com/user-attachments/assets/e8936b56-f881-4242-8cbb-00331d5ae704" />
+
+Add grafana repository signing key (needs to be all on one line so it doesnt write the wrong thing)
+<img width="693" height="77" alt="image" src="https://github.com/user-attachments/assets/57a7063f-0421-4bd7-8357-77f55c9684ea" />
+
+Add grafana stable repo
+<img width="1096" height="95" alt="image" src="https://github.com/user-attachments/assets/af47c1b3-822e-45aa-9a95-d85102ddce93" />
+
+Successfully adding Prometheus API to Grafana
+<img width="1108" height="420" alt="image" src="https://github.com/user-attachments/assets/2c634110-a207-4e13-b55a-62ad470744c0" />
+
+1. Paste a screenshot of your imported dashboard.
+<img width="1126" height="1253" alt="image" src="https://github.com/user-attachments/assets/b6c19a0d-78ab-4f99-9760-5cacbf06ed3c" />
+
+2. Click into one of the panels (e.g. CPU Busy) and inspect the underlying PromQL query (use the Edit option). Paste the query and explain what each part does.
+100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle",instance="$node",job="$job"}[$__rate_interval])))
+
+* node_cpu_seconds_total = A counter for how long the cpu is in a certain mode. in this instance its mode is idle.
+* rate(node_cpu_seconds_total{mode="idle",instance="$node",job="$job"}[$__rate_interval])) = average time spent idle over the last five minutes.
+* avg = averages all cpu cores.
+* 1 - avg = flips idle to busy.
+* 100 * = converts decimal into percentage.
+
+3. The dashboard says “RootFS Total: 29 GiB” on the example host. What metric and what aggregation produces that number?
+node_filesystem_size_bytes
+node_filesystem_size_bytes{instance="$node",job="$job",mountpoint="/",fstype!="rootfs"}
+
