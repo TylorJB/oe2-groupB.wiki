@@ -75,15 +75,11 @@ backup-x
 
 SSH keys
 
-<img width="927" height="457" alt="image" src="https://github.com/user-attachments/assets/a708e5b6-d061-49c9-832e-b88a12406b3a" />
-
-<img width="1133" height="72" alt="image" src="https://github.com/user-attachments/assets/8eff9cbe-592f-4516-9835-296148a15e54" />
-
 |Server|Key|
 |------|---|
 |Management||
 |Data||
 |App|y3vM+sHznyDnpR7+SiBz/E1rSYezKwVnqrgGPduGUR0|
-|Backup||
+|Backup|AAAAC3NzaC1lZDI1NTE5AAAAIPmuzR2zWLwnSUX7N+5S3ABFqlMjhwmhmVt2VmDIce+K|     |
 
 ## Part 4 - 
