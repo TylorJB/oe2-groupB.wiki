@@ -12,7 +12,6 @@ This is the documentation for backing up every server.
 | mgmt-b | `/etc/letsencrypt/` | TLS certificates | rsync-safe |
 
 
-### db-b
 
 | Host | Data Path | Why it Matters | Tag |
 |------|-----------|----------------|-----|
