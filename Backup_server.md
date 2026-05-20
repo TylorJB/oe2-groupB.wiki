@@ -20,7 +20,7 @@ This is the documentation for backing up every server.
 |app-b | Apache | `/etc/apache2/` | Web server configuration | [rsync-safe]|
 |app-b | OwnCloud | `/var/www/owncloud/config/` | OwnCloud application config + DB credentials | [rsync-safe]|
 |app-b | OwnCloud uploads | `/var/www/owncloud/data/` | User uploaded files | [needs-special-handling]|
-|app-b | TLS certificates | `/etc/ssl/ or /etc/letsencrypt/` | HTTPS certificates and keys | [rsync-safe]|
+|app-b | TLS certificates | `/etc/ssl/` or `/etc/letsencrypt/` | HTTPS certificates and keys | [rsync-safe]|
 |app-b | UFW | `/etc/ufw/` | Firewall configuration | [rsync-safe]|
 |app-b | Cron | `/etc/cron*` | Scheduled automation jobs | [rsync-safe]|
 |backup-b | Prometheus | `/etc/prometheus/` | Prometheus scrape/job configuration | [rsync-safe]|
