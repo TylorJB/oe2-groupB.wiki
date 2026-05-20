@@ -33,9 +33,6 @@ This is the documentation for backing up every server.
 |backup-b | SSH | `/etc/ssh/` | SSH server configuration | [rsync-safe]|
 |backup-b | Backup storage | `/home/backup/` | Central backup snapshots | [rsync-safe]|
 
-</body></html><!--EndFragment-->
-</body>
-</html>
 
 ## Part 2 - Recovery Targets
 
