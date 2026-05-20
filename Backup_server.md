@@ -66,8 +66,18 @@ This is the documentation for backing up every server.
 |backup-b | Firewall Config | `/etc/ufw/` | 12 hours | 15 minutes | 12.25 hours | Protects network access.|
 |backup-b | Backup Storage | `/home/backup/` | 1 hour | 4 hours | 5 hours | Critical for disaster recovery.|
 
-Part 3 
+## Part 3 - Set Up backup-x and SSH Keys
+backup-x 
 
 <img width="1005" height="161" alt="image" src="https://github.com/user-attachments/assets/81e80b03-7869-474d-b5e8-93330e1bcab8" />
 
 <img width="655" height="116" alt="image" src="https://github.com/user-attachments/assets/6b95d40d-84f0-4a3c-a794-089d813cfe17" />
+
+SSH keys
+
+<img width="927" height="457" alt="image" src="https://github.com/user-attachments/assets/a708e5b6-d061-49c9-832e-b88a12406b3a" />
+
+<img width="1133" height="72" alt="image" src="https://github.com/user-attachments/assets/8eff9cbe-592f-4516-9835-296148a15e54" />
+
+
+## Part 4 - 
