@@ -16,6 +16,16 @@ This is the documentation for backing up every server.
 | db-b | `/etc/nagios/` | NRPE monitoring agent config | rsync-safe |
 | db-b | `/etc/rsyslog.d/` | Custom rsyslog config including puppet-managed rules | rsync-safe |
 | db-b | `/etc/puppetlabs/puppet/` | Puppet agent config | rsync-safe |
+app-b | Apache | /etc/apache2/ | Web server configuration | [rsync-safe]
+app-b | OwnCloud | /var/www/owncloud/config/ | OwnCloud application config + DB credentials | [rsync-safe]
+app-b | OwnCloud uploads | /var/www/owncloud/data/ | User uploaded files | [needs-special-handling]
+app-b | TLS certificates | /etc/ssl/ or /etc/letsencrypt/ | HTTPS certificates and keys | [rsync-safe]
+app-b | UFW | /etc/ufw/ | Firewall configuration | [rsync-safe]
+app-b | Cron | /etc/cron* | Scheduled automation jobs | [rsync-safe]
+
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 
 ## Part 2 - Recovery Targets
