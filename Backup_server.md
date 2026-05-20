@@ -11,11 +11,6 @@ This is the documentation for backing up every server.
 | mgmt-b | `/etc/apache2/` | Web server config | rsync-safe |
 | mgmt-b | `/etc/letsencrypt/` | TLS certificates | rsync-safe |
 | mgmt-b | `/etc/rsyslog.d/` | Custom rsyslog rules including puppet-managed and postfix config | rsync-safe |
-
-
-
-| Host | Data Path | Why it Matters | Tag |
-|------|-----------|----------------|-----|
 | db-b | `/etc/mysql/` | MariaDB tuning and connection config | rsync-safe |
 | db-b | `/var/lib/mysql/` | Live database files | needs-special-handling |
 | db-b | `/etc/nagios/` | NRPE monitoring agent config | rsync-safe |
