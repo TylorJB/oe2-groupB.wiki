@@ -79,5 +79,11 @@ SSH keys
 
 <img width="1133" height="72" alt="image" src="https://github.com/user-attachments/assets/8eff9cbe-592f-4516-9835-296148a15e54" />
 
+|Server|Key|
+|------|---|
+|Management||
+|Data||
+|App|y3vM+sHznyDnpR7+SiBz/E1rSYezKwVnqrgGPduGUR0|
+|Backup||
 
 ## Part 4 - 
