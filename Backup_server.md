@@ -21,3 +21,21 @@ This is the documentation for backing up every server.
 | db-b | `/etc/nagios/` | NRPE monitoring agent config | rsync-safe |
 | db-b | `/etc/rsyslog.d/` | Custom rsyslog config including puppet-managed rules | rsync-safe |
 | db-b | `/etc/puppetlabs/puppet/` | Puppet agent config | rsync-safe |
+
+
+## Part 2 - Recovery Targets
+
+| Host | Data Path | RPO | RTO | MTD | Justification |
+|------|-----------|-----|-----|-----|---------------|
+| mgmt-b | `/etc/puppetlabs/code/` | 6h | 30min | 6.5h | Fleet config changes infrequently, Puppet can reapply quickly |
+| mgmt-b | `/etc/puppetlabs/puppet/` | 6h | 30min | 6.5h | Agent config rarely changes, quick to restore |
+| mgmt-b | `/etc/nagios4/` | 6h | 30min | 6.5h | Monitoring config changes infrequently |
+| mgmt-b | `/var/log/remote/` | 6h | 1h | 7h | Audit trail, not time-critical to restore |
+| mgmt-b | `/etc/postfix/` | 6h | 30min | 6.5h | Mail config rarely changes |
+| mgmt-b | `/etc/apache2/` | 6h | 30min | 6.5h | Web server config rarely changes |
+| mgmt-b | `/etc/letsencrypt/` | 6h | 1h | 7h | Certs are critical but change infrequently |
+| mgmt-b | `/etc/rsyslog.d/` | 6h | 30min | 6.5h | Custom logging rules rarely change |
+| db-b | `/etc/mysql/` | 6h | 30min | 6.5h | DB config rarely changes, quick to restore |
+| db-b | `/etc/nagios/` | 6h | 30min | 6.5h | NRPE config rarely changes |
+| db-b | `/etc/rsyslog.d/` | 6h | 30min | 6.5h | Custom logging rules rarely change |
+| db-b | `/etc/puppetlabs/puppet/` | 6h | 30min | 6.5h | Agent config rarely changes |
