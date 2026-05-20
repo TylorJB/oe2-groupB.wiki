@@ -17,13 +17,25 @@ This is the documentation for backing up every server.
 | db-b | Nagios NRPE | `/etc/nagios/` | NRPE monitoring agent config | rsync-safe |
 | db-b | Rsyslog | `/etc/rsyslog.d/` | Custom rsyslog config including puppet-managed rules | rsync-safe |
 | db-b | Puppet Agent | `/etc/puppetlabs/puppet/` | Puppet agent config | rsync-safe |
-app-b | Apache | `/etc/apache2/` | Web server configuration | [rsync-safe]
-app-b | OwnCloud | `/var/www/owncloud/config/` | OwnCloud application config + DB credentials | [rsync-safe]
-app-b | OwnCloud uploads | `/var/www/owncloud/data/` | User uploaded files | [needs-special-handling]
-app-b | TLS certificates | `/etc/ssl/ or /etc/letsencrypt/` | HTTPS certificates and keys | [rsync-safe]
-app-b | UFW | `/etc/ufw/` | Firewall configuration | [rsync-safe]
-app-b | Cron | `/etc/cron*` | Scheduled automation jobs | [rsync-safe]
+|app-b | Apache | `/etc/apache2/` | Web server configuration | [rsync-safe]|
+|app-b | OwnCloud | `/var/www/owncloud/config/` | OwnCloud application config + DB credentials | [rsync-safe]|
+|app-b | OwnCloud uploads | `/var/www/owncloud/data/` | User uploaded files | [needs-special-handling]|
+|app-b | TLS certificates | `/etc/ssl/ or /etc/letsencrypt/` | HTTPS certificates and keys | [rsync-safe]|
+|app-b | UFW | `/etc/ufw/` | Firewall configuration | [rsync-safe]|
+|app-b | Cron | `/etc/cron*` | Scheduled automation jobs | [rsync-safe]|
+|backup-b | Prometheus | `/etc/prometheus/` | Prometheus scrape/job configuration | [rsync-safe]|
+|backup-b | Prometheus TSDB | `/var/lib/prometheus/` | Historical monitoring data | [needs-special-handling]|
+|backup-b | Grafana | `/etc/grafana/` | Grafana configuration | [rsync-safe]|
+|backup-b | Grafana database | `/var/lib/grafana/` | Dashboards/users stored in SQLite | [needs-special-handling]|
+|backup-b | Puppet | `/etc/puppetlabs/` | Infrastructure configuration management | [rsync-safe]|
+|backup-b | NRPE | `/etc/nagios/` or `/etc/nagios/nrpe.d/` | Monitoring agent config | [rsync-safe]|
+|backup-b | UFW | `/etc/ufw/` | Firewall rules | [rsync-safe]|
+|backup-b | SSH | `/etc/ssh/` | SSH server configuration | [rsync-safe]|
+|backup-b | Backup storage | `/home/backup/` | Central backup snapshots | [rsync-safe]|
 
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 ## Part 2 - Recovery Targets
 
