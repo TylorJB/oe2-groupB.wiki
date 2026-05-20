@@ -725,3 +725,5 @@ Task 13: Verify the plugin works from the nagios user’s context
 
 Task 14: Trigger a real Nagios notification by forcing a check failure
 
+Lab 10
+
