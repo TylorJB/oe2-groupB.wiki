@@ -50,3 +50,18 @@ This is the documentation for backing up every server.
 | db-b | Nagios NRPE | `/etc/nagios/` | 6h | 30min | 6.5h | NRPE config rarely changes |
 | db-b | Rsyslog | `/etc/rsyslog.d/` | 6h | 30min | 6.5h | Custom logging rules rarely change |
 | db-b | Puppet Agent | `/etc/puppetlabs/puppet/` | 6h | 30min | 6.5h | Agent config rarely changes |
+|app-b | Apache | `/etc/apache2/` | 6 hours | 30 minutes | 6.5 hours | Web config changes infrequently.|
+|app-b | OwnCloud Config | `/var/www/owncloud/config/` | 4 hours | 45 minutes | 4.75 hours | Required for OwnCloud operation.|
+|app-b | OwnCloud Uploads | `/var/www/owncloud/data/` | 1 hour | 2 hours | 3 hours | Contains important user files.|
+|app-b | TLS Certificates | `/etc/ssl/ or /etc/letsencrypt/` | 24 hours | 20 minutes | 24.3 hours | Certificates rarely change.|
+|app-b | Firewall Config | `/etc/ufw/` | 12 hours | 15 minutes | 12.25 hours | Security rules are important.|
+|app-b | Cron Jobs | `/etc/cron*` | 12 hours | 20 minutes | 12.3 hours | Scheduled tasks support operations.|
+|backup-b | Prometheus Config | `/etc/prometheus/` | 6 hours | 30 minutes | 6.5 hours | Needed for monitoring setup.|
+|backup-b | Prometheus TSDB | `/var/lib/prometheus/` | 2 hours | 3 hours | 5 hours | Stores monitoring history.|
+|backup-b | Grafana Config | `/etc/grafana/` | 6 hours | 30 minutes | 6.5 hours | Required for dashboard setup.|
+|backup-b | Grafana Database | `/var/lib/grafana/` | 2 hours | 2 hours | 4 hours | Stores dashboards and users.|
+|backup-b | Puppet Config | `/etc/puppetlabs/` | 4 hours | 1 hour | 5 hours | Manages infrastructure configs.|
+|backup-b | NRPE Config | `/etc/nagios/` or `/etc/nagios/nrpe.d/` | 12 hours | 30 minutes | 12.5 hours | Needed for monitoring agents.|
+|backup-b | SSH Config | `/etc/ssh/` | 24 hours | 20 minutes | 24.3 hours | SSH settings rarely change.|
+|backup-b | Firewall Config | `/etc/ufw/` | 12 hours | 15 minutes | 12.25 hours | Protects network access.|
+|backup-b | Backup Storage | `/home/backup/` | 1 hour | 4 hours | 5 hours | Critical for disaster recovery.|
