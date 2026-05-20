@@ -10,6 +10,7 @@ This is the documentation for backing up every server.
 | mgmt-b | `/etc/postfix/` | Mail config for Nagios alerts | rsync-safe |
 | mgmt-b | `/etc/apache2/` | Web server config | rsync-safe |
 | mgmt-b | `/etc/letsencrypt/` | TLS certificates | rsync-safe |
+| mgmt-b | `/etc/rsyslog.d/` | Custom rsyslog rules including puppet-managed and postfix config | rsync-safe |
 
 
 
