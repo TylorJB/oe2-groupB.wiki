@@ -82,4 +82,8 @@ SSH keys
 |App|AAAAC3NzaC1lZDI1NTE5AAAAIPZUIUuX4f7pCkzmNG3zy+PAZq6HHDd5IckUbfY+n42/|
 |Backup|AAAAC3NzaC1lZDI1NTE5AAAAIPmuzR2zWLwnSUX7N+5S3ABFqlMjhwmhmVt2VmDIce+K|
 
+<img width="1887" height="78" alt="image" src="https://github.com/user-attachments/assets/8a3fc764-818b-4aa8-bfad-9b96b965a6c9" />
+
+<img width="1139" height="377" alt="image" src="https://github.com/user-attachments/assets/a3e76b87-7274-461e-88f6-ba72b42e1253" />
+
 ## Part 4 - 
