@@ -129,7 +129,7 @@ current -> 2026-05-27_22-38-44
 Why is the second snapshot smaller?
 The second snapshot uses --link-dest to hard-link unchanged files from the previous snapshot instead of copying them, so only changed files consume new disk space.
 
-#rsync-to-backup.sh
+# rsync-to-backup.sh
 
 Purpose
 
