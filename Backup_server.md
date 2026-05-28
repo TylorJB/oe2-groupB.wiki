@@ -86,4 +86,45 @@ SSH keys
 
 <img width="1139" height="377" alt="image" src="https://github.com/user-attachments/assets/a3e76b87-7274-461e-88f6-ba72b42e1253" />
 
-## Part 4 - 
+# Part 4 Evidence
+
+ Wrapper Script - rsync-to-backup.sh
+```bash
+#!/bin/bash
+# rsync-to-backup.sh - pushes a backup job to backup-b
+# Usage: rsync-to-backup.sh JOB_NAME SOURCE_PATH [MORE_SOURCE_PATHS...]
+BACKUP_HOST="backupagent@backup-b"
+BACKUP_KEY="/root/.ssh/id_ed25519_backup"
+EXCLUDE_FILE="/usr/local/lib/backup/exclude.list"
+HOSTNAME=$(hostname)
+JOB_NAME="$1"
+shift
+SOURCES="$@"
+TIMESTAMP=$(date +%Y-%m-%d_%H-%M-%S)
+DEST="/home/backupagent/${HOSTNAME}/${JOB_NAME}/${TIMESTAMP}"
+LINK="/home/backupagent/${HOSTNAME}/${JOB_NAME}/current"
+rsync -avz --delete --numeric-ids \
+  --exclude-from="$EXCLUDE_FILE" \
+  --link-dest="${LINK}" \
+  -e "ssh -i $BACKUP_KEY" \
+  $SOURCES \
+  ${BACKUP_HOST}:${DEST}/
+RSYNC_EXIT=$?
+ssh -i $BACKUP_KEY ${BACKUP_HOST} "ln -snf ${TIMESTAMP} /home/backupagent/${HOSTNAME}/${JOB_NAME}/current"
+if [ $RSYNC_EXIT -eq 0 ]; then
+  logger -t backup "SUCCESS: $HOSTNAME $JOB_NAME -> $DEST"
+else
+  logger -t backup "FAILED: $HOSTNAME $JOB_NAME exit code $RSYNC_EXIT"
+fi
+exit $RSYNC_EXIT
+```
+
+Snapshot Evidence - mgmt-b puppet job
+```
+2026-05-27_22-38-39  (first run)
+2026-05-27_22-38-44  (second run)
+current -> 2026-05-27_22-38-44
+```
+
+Why is the second snapshot smaller?
+The second snapshot uses --link-dest to hard-link unchanged files from the previous snapshot instead of copying them, so only changed files consume new disk space.
