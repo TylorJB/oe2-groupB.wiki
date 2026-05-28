@@ -86,7 +86,7 @@ SSH keys
 
 <img width="1139" height="377" alt="image" src="https://github.com/user-attachments/assets/a3e76b87-7274-461e-88f6-ba72b42e1253" />
 
-# Part 4 Evidence
+## Part 4 Evidence
 
  Wrapper Script - rsync-to-backup.sh
 ```bash
@@ -129,25 +129,25 @@ current -> 2026-05-27_22-38-44
 Why is the second snapshot smaller?
 The second snapshot uses --link-dest to hard-link unchanged files from the previous snapshot instead of copying them, so only changed files consume new disk space.
 
-# rsync-to-backup.sh
+rsync-to-backup.sh
 
-## Purpose
+Purpose
 
 This script is a reusable backup wrapper that performs snapshot-style backups using `rsync` and `--link-dest`. It copies files from a source host to the backup server while creating timestamped snapshots and maintaining a `current` symlink to the latest successful backup.
 
-## Usage
+Usage
 
 ```bash
 rsync-to-backup.sh JOB_NAME SOURCE_PATH [MORE_SOURCE_PATHS...]
 ```
 
-### Example
+Example
 
 ```bash
 rsync-to-backup.sh prometheus /usr/local/bin/prometheus/
 ```
 
-## Script
+Script
 
 ```bash
 #!/bin/bash
@@ -162,12 +162,12 @@ JOB_NAME="$1"
 shift
 SOURCES="$@"
 
-# Timestamp for this run
+Timestamp for this run
 TIMESTAMP=$(date +%Y-%m-%d_%H-%M-%S)
 DEST="/home/backupagent/${HOSTNAME}/${JOB_NAME}/${TIMESTAMP}"
 LINK="/home/backupagent/${HOSTNAME}/${JOB_NAME}/current"
 
-# Run rsync with link-dest pointing to current symlink
+Run rsync with link-dest pointing to current symlink
 rsync -avz --delete --numeric-ids \
   --exclude-from="$EXCLUDE_FILE" \
   --link-dest="${LINK}" \
@@ -177,11 +177,11 @@ rsync -avz --delete --numeric-ids \
 
 RSYNC_EXIT=$?
 
-# Update current symlink on backup-b
+Update current symlink on backup-b
 ssh -i $BACKUP_KEY ${BACKUP_HOST} \
   "ln -snf ${TIMESTAMP} /home/backupagent/${HOSTNAME}/${JOB_NAME}/current"
 
-# Log result
+Log result
 if [ $RSYNC_EXIT -eq 0 ]; then
   logger -t backup "SUCCESS: $HOSTNAME $JOB_NAME -> $DEST"
 else
@@ -191,7 +191,7 @@ fi
 exit $RSYNC_EXIT
 ```
 
-## How It Works
+How It Works
 
 1. Generates a timestamp for the current backup run.
 2. Creates a destination directory structure on the backup server:
@@ -206,7 +206,7 @@ exit $RSYNC_EXIT
 6. Records success or failure using `logger`.
 7. Returns the same exit code as `rsync`.
 
-## Snapshot Retention
+Snapshot Retention
 
 The script uses `--link-dest` to create snapshot-style backups.
 
