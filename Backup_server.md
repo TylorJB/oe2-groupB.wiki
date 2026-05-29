@@ -257,3 +257,25 @@ sudo crontab -l on mgmt-b
 #HEADER: not be deleted, as doing so could cause duplicate cron jobs.
 #Puppet Name: backup-mgmt-b
 0 0,6,12,18 * * * /usr/local/bin/backup-mgmt-b.sh
+
+# Backing up SQL
+
+Add a mysqldump command to backup-db-b.sh so the database gets dumped to a file before rsync picks it up.
+
+cat /usr/local/bin/backup-db-b.sh: 
+
+#!/bin/bash
+#backup-db-b.sh - backup driver for db-b
+WRAPPER=/usr/local/lib/backup/rsync-to-backup.sh
+#dump all databases to file first
+mysqldump --all-databases --add-drop-table | tee /var/backups/db-backup.sql > /dev/null
+#mariadb config
+"$WRAPPER" mariadb-config /etc/mysql/
+#database dump
+"$WRAPPER" db-dump /var/backups/
+#custom rsyslog rules
+"$WRAPPER" rsyslog /etc/rsyslog.d/
+
+ls -lh /var/backups/db-backup.sql
+
+-rw-r--r-- 1 root root 2.4M May 29 12:44 /var/backups/db-backup.sql
