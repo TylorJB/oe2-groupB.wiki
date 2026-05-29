@@ -279,3 +279,27 @@ mysqldump --all-databases --add-drop-table | tee /var/backups/db-backup.sql > /d
 ls -lh /var/backups/db-backup.sql
 
 -rw-r--r-- 1 root root 2.4M May 29 12:44 /var/backups/db-backup.sql
+
+# Restore Procedures — db-b
+
+Restore MariaDB config
+
+bashsudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
+  backupagent@backup-b.oe2.org.nz:/home/backupagent/db-b/mariadb-config/current/ \
+  /etc/mysql/
+
+Restore database from dump
+
+# Step 1 — pull the dump file from backup-b
+sudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
+  backupagent@backup-b.oe2.org.nz:/home/backupagent/db-b/db-dump/current/db-backup.sql \
+  /var/backups/db-backup.sql
+
+# Step 2 — load it into MariaDB
+sudo mysql < /var/backups/db-backup.sql
+
+Restore rsyslog config
+
+sudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
+  backupagent@backup-b.oe2.org.nz:/home/backupagent/db-b/rsyslog/current/ \
+  /etc/rsyslog.d/
