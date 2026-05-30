@@ -303,3 +303,5 @@ Restore rsyslog config
 sudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
   backupagent@backup-b.oe2.org.nz:/home/backupagent/db-b/rsyslog/current/ \
   /etc/rsyslog.d/
+
+## Ticket Extended Monitoring
