@@ -258,7 +258,7 @@ sudo crontab -l on mgmt-b
 #Puppet Name: backup-mgmt-b
 0 0,6,12,18 * * * /usr/local/bin/backup-mgmt-b.sh
 
-# Backing up SQL
+## Backing up SQL
 
 Add a mysqldump command to backup-db-b.sh so the database gets dumped to a file before rsync picks it up.
 
@@ -280,7 +280,7 @@ ls -lh /var/backups/db-backup.sql
 
 -rw-r--r-- 1 root root 2.4M May 29 12:44 /var/backups/db-backup.sql
 
-# Restore Procedures — db-b
+## Restore Procedures — db-b
 
 Restore MariaDB config
 
@@ -290,12 +290,12 @@ bashsudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
 
 Restore database from dump
 
-# Step 1 — pull the dump file from backup-b
+#Step 1 — pull the dump file from backup-b
 sudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
   backupagent@backup-b.oe2.org.nz:/home/backupagent/db-b/db-dump/current/db-backup.sql \
   /var/backups/db-backup.sql
 
-# Step 2 — load it into MariaDB
+#Step 2 — load it into MariaDB
 sudo mysql < /var/backups/db-backup.sql
 
 Restore rsyslog config
