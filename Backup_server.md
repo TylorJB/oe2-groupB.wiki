@@ -306,14 +306,6 @@ sudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
 
 ## Ticket Extended Monitoring
 
-1. Host Monitoring (check_nrpe or local checks)
 
-2. Core Services
+<img width="918" height="431" alt="image" src="https://github.com/user-attachments/assets/0c7ca1e2-3afe-4b48-954e-4c04a211d2f2" />
 
-3. Network/Reachability
-
-Alert Configuration
-
-Puppet Structure Reminder
-
-Validation / Testing Steps
