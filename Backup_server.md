@@ -305,3 +305,5 @@ sudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
   /etc/rsyslog.d/
 
 ## Ticket Extended Monitoring
+
+<img width="598" height="344" alt="image" src="https://github.com/user-attachments/assets/2a2694c1-4483-4a96-adad-ea5349d624fa" />
