@@ -306,6 +306,20 @@ sudo rsync -av -e "ssh -i /root/.ssh/id_ed25519_backup" \
 
 ## Ticket Extended Monitoring
 
+Extend Nagios monitoring coverage across all group-b hosts
+
+- Added memory and swap checks via NRPE on db-b, app-b, backup-b
+- Added ping/reachability checks across all hosts
+- Added HTTP check on app-b and local disk/CPU/user checks on mgmt-b
+- Added my-app-servers and my-local-servers hostgroups
+- Fixed missing contact_groups on existing NRPE services (disk, load, users, procs)
+- Fixed deprecated normal_check_interval/retry_check_interval attributes
+- Removed duplicate SSH service definition for db-b
+- Updated MariaDB check to use NRPE instead of direct TCP connection
+- Fixed Slack notification channel from #team-b to #nagios
+- Added contact_groups parameter to monitored_host defined type
+- Added check_swap and check_mysql commands to NRPE template
+- Validated end-to-end alert flow: detection, notification, Slack delivery
 
 <img width="918" height="431" alt="image" src="https://github.com/user-attachments/assets/0c7ca1e2-3afe-4b48-954e-4c04a211d2f2" />
 
