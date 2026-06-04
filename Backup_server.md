@@ -334,10 +334,13 @@ Extend Nagios monitoring coverage across all group-b hosts
 
 ### Create cron job for automated backing up
 1. Initialize the script
-`sudo nano /usr/local/bin/mysql-backup.sh`
+```bash
+sudo nano /usr/local/bin/mysql-backup.sh
+```
 
 2.  Add code
-`#!/bin/bash
+```bash
+#!/bin/bash
 
 BACKUP_HOST="backupagent@backup-b"
 BACKUP_KEY="/root/.ssh/id_ed25519_backup"
@@ -385,7 +388,8 @@ else
     logger -t backup "FAILED: MySQL backup from $HOSTNAME exit code $RSYNC_EXIT"
 fi
 
-exit $RSYNC_EXIT`
+exit $RSYNC_EXIT
+```
 
 ## Confirm backup server is receiving backups
 `ls ~/db-b/db-dump/current`
