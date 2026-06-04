@@ -323,3 +323,69 @@ Extend Nagios monitoring coverage across all group-b hosts
 
 <img width="918" height="431" alt="image" src="https://github.com/user-attachments/assets/0c7ca1e2-3afe-4b48-954e-4c04a211d2f2" />
 
+# Backing up and restoring database
+## Backing up
+### Test SQL backup command
+1. Backup the existing database to a file
+`mysqldump --all-databases --add-drop-table > ~/db-backup.sql`
+
+2. Confirm the file has correctly backed up the data
+`head ~/db-backup.sql`
+
+### Create cron job for automated backing up
+1. Initialize the script
+`sudo nano /usr/local/bin/mysql-backup.sh`
+
+2.  Add code
+`#!/bin/bash
+
+BACKUP_HOST="backupagent@backup-b"
+BACKUP_KEY="/root/.ssh/id_ed25519_backup"
+
+HOSTNAME=$(hostname)
+JOB_NAME="mysql"
+
+TIMESTAMP=$(date +%Y-%m-%d_%H-%M-%S)
+
+BACKUP_DIR="/var/backups/mysql"
+LOCAL_BACKUP="${BACKUP_DIR}/mysql-${TIMESTAMP}.sql"
+
+DEST="/home/backupagent/${HOSTNAME}/${JOB_NAME}/${TIMESTAMP}"
+LINK="/home/backupagent/${HOSTNAME}/${JOB_NAME}/current"
+
+mkdir -p "$BACKUP_DIR"
+
+# Create database dump
+mysqldump --all-databases --add-drop-table > "$LOCAL_BACKUP"
+
+MYSQL_EXIT=$?
+
+if [ $MYSQL_EXIT -ne 0 ]; then
+    logger -t backup "FAILED: MySQL dump failed on $HOSTNAME"
+    exit $MYSQL_EXIT
+fi
+
+# Send to backup server
+rsync -avz --numeric-ids \
+    -e "ssh -i $BACKUP_KEY" \
+    "$LOCAL_BACKUP" \
+    ${BACKUP_HOST}:${DEST}/
+
+RSYNC_EXIT=$?
+
+# Update current symlink
+ssh -i $BACKUP_KEY ${BACKUP_HOST} \
+    "mkdir -p /home/backupagent/${HOSTNAME}/${JOB_NAME} && \
+     ln -snf ${TIMESTAMP} /home/backupagent/${HOSTNAME}/${JOB_NAME}/current"
+
+# Log result
+if [ $RSYNC_EXIT -eq 0 ]; then
+    logger -t backup "SUCCESS: MySQL backup from $HOSTNAME -> $DEST"
+else
+    logger -t backup "FAILED: MySQL backup from $HOSTNAME exit code $RSYNC_EXIT"
+fi
+
+exit $RSYNC_EXIT`
+
+## Confirm backup server is receiving backups
+`ls ~/db-b/db-dump/current`
