@@ -323,14 +323,18 @@ Extend Nagios monitoring coverage across all group-b hosts
 
 <img width="918" height="431" alt="image" src="https://github.com/user-attachments/assets/0c7ca1e2-3afe-4b48-954e-4c04a211d2f2" />
 
-# Backing up and restoring database
+# Backing up and restoring the database
 ## Backing up
 ### Test SQL backup command
 1. Backup the existing database to a file
-`mysqldump --all-databases --add-drop-table > ~/db-backup.sql`
+```bash
+mysqldump --all-databases --add-drop-table > ~/db-backup.sql
+```
 
 2. Confirm the file has correctly backed up the data
-`head ~/db-backup.sql`
+```bash
+head ~/db-backup.sql
+```
 
 ### Create cron job for automated backing up
 1. Initialize the script
@@ -392,4 +396,6 @@ exit $RSYNC_EXIT
 ```
 
 ## Confirm backup server is receiving backups
-`ls ~/db-b/db-dump/current`
+```bash
+ls ~/db-b/db-dump/current
+```
