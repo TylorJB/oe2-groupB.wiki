@@ -749,3 +749,7 @@ Lab 10
 
 <img width="763" height="452" alt="image" src="https://github.com/user-attachments/assets/53cd3c4f-b573-48e1-bf0e-1b7ca6c2c7d2" />
 
+# Slack fixes
+
+<img width="915" height="676" alt="image" src="https://github.com/user-attachments/assets/0088c273-ce7b-4673-9f3f-d4b6422518e9" />
+
