@@ -8,7 +8,7 @@ https://github.com/TylorJB/oe2-groupB/blob/main/TICKET-A2T4_Backup_Validation_FI
 
 <img width="932" height="760" alt="image" src="https://github.com/user-attachments/assets/2732b924-64f6-4e71-bc58-e09bf2bd78fd" />
 
-#114: TICKET: A2T5: SERVER UPTIME & SERVICE CONTINUITY
+# 114: TICKET: A2T5: SERVER UPTIME & SERVICE CONTINUITY
 
 showing /dev/root 29G 29G 0 100%
 
