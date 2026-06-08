@@ -27,3 +27,34 @@ After Fix
 <img width="792" height="262" alt="image" src="https://github.com/user-attachments/assets/9092ee4d-5179-4a7a-8184-f55c31b46fee" />
 
 
+# TICKET-A2T1: Secure OwnCloud with HTTPS (SSL/TLS Encryption)
+
+Certificate type: Let's Encrypt
+Expires: 2026-09-06
+Auto-renewal: Already set up by certbot
+<img width="707" height="178" alt="image" src="https://github.com/user-attachments/assets/3fdb531e-5640-42c6-a376-289b99f6c470" />
+
+
+<img width="932" height="418" alt="image" src="https://github.com/user-attachments/assets/08e42573-ff26-496a-98b3-1d8988c8016c" />
+
+<img width="871" height="761" alt="image" src="https://github.com/user-attachments/assets/4bf3dc84-2621-4cfb-9b1e-b3f44547e1ac" />
+
+Verification: OK — certificate is valid and trusted
+TLSv1.3 — modern TLS only, 1.0 and 1.1 disabled
+Issuer: Let's Encrypt
+Expires: Sep 6 2026
+
+<img width="885" height="635" alt="image" src="https://github.com/user-attachments/assets/facefa3f-8616-4b75-b04e-b0a14ebae323" />
+
+
+<img width="751" height="860" alt="image" src="https://github.com/user-attachments/assets/ff2d3f48-5150-4ece-8c96-09c78c841ebd" />
+
+<img width="938" height="573" alt="image" src="https://github.com/user-attachments/assets/394c6488-6d32-489c-8d05-84a07438d3fd" />
+
+<img width="1032" height="850" alt="image" src="https://github.com/user-attachments/assets/88abe332-3281-4673-aba6-fffbc2fe91ab" />
+
+
+<img width="515" height="207" alt="image" src="https://github.com/user-attachments/assets/4420ba3f-8528-4664-aec2-f54c0ab2dfff" />
+<img width="515" height="207" alt="image" src="https://github.com/user-attachments/assets/6eaddd61-6407-4b36-854b-06e615a72f0e" />
+
+
