@@ -729,4 +729,12 @@ Lab 10
 
 # Lab 12.1
 
+<img width="922" height="860" alt="image" src="https://github.com/user-attachments/assets/7ec39c36-6a0d-4b2a-b4d9-08c69bbe2c70" />
+
+<img width="801" height="542" alt="image" src="https://github.com/user-attachments/assets/d36cc42b-337c-4e52-9d60-ac374ea87d8c" />
+
+<img width="941" height="748" alt="image" src="https://github.com/user-attachments/assets/e4e236d3-8cd7-4fba-9bbb-4024e94ce37d" />
+
+
+
 
