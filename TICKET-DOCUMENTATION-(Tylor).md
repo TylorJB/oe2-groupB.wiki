@@ -741,7 +741,11 @@ Lab 10
 
 <img width="496" height="242" alt="image" src="https://github.com/user-attachments/assets/90ca16ea-e64d-4949-9c39-d74bccd1e28b" />
 
+<img width="763" height="452" alt="image" src="https://github.com/user-attachments/assets/aa13aa74-42a8-4180-af21-bb354a64811d" />
+
 <img width="512" height="660" alt="image" src="https://github.com/user-attachments/assets/370e85d2-926b-4002-85b7-dbb888042d89" />
 
 <img width="850" height="523" alt="image" src="https://github.com/user-attachments/assets/3022c50a-ccb7-4bf1-8106-afebffc4e470" />
+
+<img width="763" height="452" alt="image" src="https://github.com/user-attachments/assets/53cd3c4f-b573-48e1-bf0e-1b7ca6c2c7d2" />
 
