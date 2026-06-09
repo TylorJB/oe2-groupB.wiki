@@ -63,11 +63,6 @@ yo
 <img width="812" height="778" alt="image" src="https://github.com/user-attachments/assets/81f59418-6f83-4829-aadd-d81287673ccf" />
 
 
-<img width="812" height="778" alt="image" src="https://github.com/user-attachments/assets/54b4cd6c-51c9-4654-9dbf-28c33e0186e7" />
-<img width="812" height="778" alt="image" src="https://github.com/user-attachments/assets/54b4cd6c-51c9-4654-9dbf-28c33e0186e7" />
-
-<img width="797" height="846" alt="image" src="https://github.com/user-attachments/assets/a2d144ef-1ea4-41b7-a379-7f80a21e2311" />
 <img width="797" height="846" alt="image" src="https://github.com/user-attachments/assets/a2d144ef-1ea4-41b7-a379-7f80a21e2311" />
 
 
-<img width="666" height="862" alt="image" src="https://github.com/user-attachments/assets/7e4d6581-6165-44aa-9642-1fbb75a932c1" />
