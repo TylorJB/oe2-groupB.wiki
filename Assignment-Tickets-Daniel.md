@@ -2,6 +2,5 @@
 ## Assess log formatting
 ### display all centralized logs
 ```bash
-this
-
-this
+sudo find /var gives this /var/log/remote
+`
