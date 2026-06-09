@@ -3,4 +3,4 @@
 ### display all centralized logs
 ```bash
 sudo find /var gives this /var/log/remote
-`
+```
