@@ -69,7 +69,5 @@ yo
 <img width="797" height="846" alt="image" src="https://github.com/user-attachments/assets/a2d144ef-1ea4-41b7-a379-7f80a21e2311" />
 <img width="797" height="846" alt="image" src="https://github.com/user-attachments/assets/a2d144ef-1ea4-41b7-a379-7f80a21e2311" />
 
-<img width="1022" height="467" alt="image" src="https://github.com/user-attachments/assets/ca635ce5-c019-4064-9a52-547787b305ee" />
-<img width="1022" height="467" alt="image" src="https://github.com/user-attachments/assets/ca635ce5-c019-4064-9a52-547787b305ee" />
 
 <img width="666" height="862" alt="image" src="https://github.com/user-attachments/assets/7e4d6581-6165-44aa-9642-1fbb75a932c1" />
