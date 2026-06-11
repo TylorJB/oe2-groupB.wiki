@@ -220,7 +220,7 @@ Insert screenshots showing:
 
 ## Correspondence with Requestor
 
-Insert hyperlink to the complete ticket conversation.
+https://request.op-bit.nz/Ticket/Display.html?id=104
 
 ---
 
