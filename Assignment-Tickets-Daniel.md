@@ -214,7 +214,7 @@ Insert screenshots showing:
 
 ## Time Taken
 
-**Approximate Time:** [Insert Time]
+**Approximate Time:** Three hours
 
 ---
 
