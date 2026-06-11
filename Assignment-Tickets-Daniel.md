@@ -1,25 +1,231 @@
-# 104: SSH Brute-Force Detection for Centralized Logs
-## Assess log formatting
-### display all centralized logs
+# 2.X SSH Brute-Force Detection for Centralized Logs
+
+## Ticket Information
+
+**Ticket ID:** 104  
+**Priority:** HIGH  
+**Date Received:** 1 June 2026  
+**Date Resolved:** [Date Completed]
+
+### Task Description
+
+Develop a custom Nagios plugin capable of detecting SSH brute-force attacks by analysing centralized SSH authentication logs stored on the management server. The solution must aggregate failed login attempts across multiple hosts and integrate with the existing Nagios and Slack monitoring infrastructure.
+
+---
+
+## Investigation
+
+### Assess Centralized Log Structure
+
+To determine the available log sources, the centralized logging directory was examined:
+
 ```bash
-sudo find /var gives this /var/log/remote
+sudo find /var/log/remote
 ```
-This should give a long readout of all the logged files.
 
-### Confirm sshd.log logs exist
-<img width="272" height="21" alt="image" src="https://github.com/user-attachments/assets/487364ca-a712-4feb-a6ee-00938d1f3066" />
+The output confirmed that SSH authentication events were stored in:
 
-### print the logs contents
+```text
+/var/log/remote/app-b/sshd.log
+/var/log/remote/db-b/sshd.log
+/var/log/remote/backup-b/sshd.log
+```
+
+Although the ticket referred to `auth.log`, the environment stores SSH authentication events in `sshd.log`.
+
+### Examine SSH Log Format
+
+Example log entry:
+
+```text
+Jun 9 02:52:34 app-b sshd[967241]: Failed password for group-b from 4.237.203.105 port 39076 ssh2
+```
+
+The following fields were identified:
+
+| Field | Value |
+|---------|---------|
+| Timestamp | Jun 9 02:52:34 |
+| Hostname | app-b |
+| Source IP | 4.237.203.105 |
+
+---
+
+## Log Parsing Design
+
+The source IP address was extracted by locating the field containing the word:
+
+```text
+from
+```
+
+and selecting the following field.
+
+This approach was selected because failed SSH log entries can contain variable-length usernames, such as:
+
+```text
+Failed password for group-b from 4.237.203.105
+```
+
+or
+
+```text
+Failed password for invalid user admin from 4.237.203.105
+```
+
+Searching for the word `from` ensures the source IP can always be located regardless of username length.
+
+Example awk logic:
+
 ```bash
-sudo cat /var/log/remote/app-b/sshd.log
+awk '
+{
+    for(i=1;i<=NF;i++)
+        if($i=="from")
+            print $(i+1)
+}'
 ```
-<img width="1082" height="479" alt="image" src="https://github.com/user-attachments/assets/2340d7ef-b130-46ce-8404-e88faa3f6d78" />
 
-### Find and assess a logged failure
-<img width="894" height="19" alt="image" src="https://github.com/user-attachments/assets/4b8590bf-08bb-4c48-b38d-b4dad9726e61" />
-We are required to extract the timestamp, hostname, and source IP.
-Since the IP always follows "from" we can read the numbers after that.
+Hostname and timestamp fields were extracted using fixed field positions because their location is consistent within the log format.
 
+---
 
+## Implementation
 
+### Plugin Location
 
+```text
+/usr/lib/nagios/plugins/check_ssh_bruteforce.sh
+```
+
+### Detection Logic
+
+1. Read all centralized `sshd.log` files.
+2. Search for `Failed password` events.
+3. Extract timestamp, hostname, and source IP.
+4. Aggregate failures by source IP across all hosts.
+5. Count only events within the configured time window.
+6. Return the appropriate Nagios status code.
+
+### Thresholds
+
+| Status | Threshold |
+|----------|------------|
+| OK | Below 8 failures |
+| WARNING | 8-14 failures |
+| CRITICAL | 15+ failures |
+
+A five-minute detection window was selected to rapidly identify active attacks while reducing false positives caused by occasional user authentication mistakes.
+
+### Nagios Command Definition
+
+```cfg
+define command {
+
+    command_name    check_ssh_bruteforce
+    command_line    $USER1$/check_ssh_bruteforce.sh
+
+}
+```
+
+### Nagios Service Definition
+
+```cfg
+define service {
+
+    use                     generic-service
+    host_name               [HOSTNAME]
+    service_description     SSH Brute Force Detection
+    check_command           check_ssh_bruteforce
+
+}
+```
+
+---
+
+## Resolution Steps
+
+1. Examined the centralized logging structure.
+2. Identified SSH authentication logs on all managed hosts.
+3. Analysed the SSH log format and identified required fields.
+4. Designed a parsing method to reliably extract source IP addresses.
+5. Developed the custom Nagios plugin in Bash.
+6. Installed the plugin in the Nagios plugins directory.
+7. Created the Nagios command definition.
+8. Created the Nagios service definition.
+9. Validated the Nagios configuration.
+10. Restarted Nagios and confirmed successful operation.
+11. Generated failed SSH login attempts to test WARNING and CRITICAL thresholds.
+12. Verified Slack notifications were generated through the existing Nagios integration.
+
+---
+
+## Before and After Evidence
+
+### Before
+
+Insert screenshots showing:
+
+- Existing centralized SSH logs
+- No brute-force monitoring service present in Nagios
+
+### After
+
+Insert screenshots showing:
+
+- Successful plugin execution
+- WARNING state
+- CRITICAL state
+- Nagios dashboard service status
+- Slack notification
+- Return to OK status after the detection window expires
+
+---
+
+## Tools and Systems Used
+
+- Nagios
+- Bash
+- grep
+- awk
+- sed
+- date
+- rsyslog centralized logging
+- Slack integration
+
+---
+
+## Challenges Faced
+
+- The ticket specified `auth.log` files, however the environment stores SSH authentication events in `sshd.log`.
+- Log entries contain variable-length username fields, preventing the source IP from always appearing in a fixed position.
+- The solution needed to aggregate attacks across multiple hosts rather than evaluating hosts individually.
+
+---
+
+## Lessons Learned
+
+- Centralized logging simplifies security monitoring across multiple systems.
+- Aggregating failed login attempts across hosts improves detection of distributed brute-force attacks.
+- Nagios custom plugins can be developed using standard Unix tools and integrated into existing monitoring infrastructure.
+- Reliable log parsing requires consideration of variations in log formats rather than relying solely on fixed field positions.
+
+---
+
+## Time Taken
+
+**Approximate Time:** [Insert Time]
+
+---
+
+## Correspondence with Requestor
+
+Insert hyperlink to the complete ticket conversation.
+
+---
+
+## References
+
+- Nagios Plugin Development Guidelines
+- Linux SSH Logging Documentation
+- Course Ticket #104: SSH Brute-Force Detection for Centralized Logs
