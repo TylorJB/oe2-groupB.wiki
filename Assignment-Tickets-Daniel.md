@@ -174,11 +174,17 @@ Insert screenshots showing:
 Insert screenshots showing:
 
 - Successful plugin execution
+<img width="707" height="665" alt="image" src="https://github.com/user-attachments/assets/c90ac3e5-6619-447d-9d2d-d0c48b1b95cc" />
+
 - WARNING state
+<img width="708" height="686" alt="image" src="https://github.com/user-attachments/assets/a1e2f254-971f-413b-bc10-62915c66fe0d" />
+
 - CRITICAL state
-- Nagios dashboard service status
+<img width="704" height="690" alt="image" src="https://github.com/user-attachments/assets/2816bad7-eef1-42a9-b41b-f18635f7df82" />
+
 - Slack notification
 - Return to OK status after the detection window expires
+<img width="695" height="660" alt="image" src="https://github.com/user-attachments/assets/846fd2d5-c72b-42b8-b7bf-8616f01f9a87" />
 
 ---
 
