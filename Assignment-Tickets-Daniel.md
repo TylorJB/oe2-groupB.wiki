@@ -166,8 +166,9 @@ define service {
 
 Insert screenshots showing:
 
-- Existing centralized SSH logs
 - No brute-force monitoring service present in Nagios
+<img width="643" height="157" alt="image" src="https://github.com/user-attachments/assets/5649678a-80cf-449e-831d-d82c8aab33c4" />
+
 
 ### After
 
@@ -183,6 +184,8 @@ Insert screenshots showing:
 <img width="704" height="690" alt="image" src="https://github.com/user-attachments/assets/2816bad7-eef1-42a9-b41b-f18635f7df82" />
 
 - Slack notification
+<img width="677" height="104" alt="image" src="https://github.com/user-attachments/assets/3cb7700c-3e9e-4dff-8e8a-9fd86a3434fc" />
+
 - Return to OK status after the detection window expires
 <img width="695" height="660" alt="image" src="https://github.com/user-attachments/assets/846fd2d5-c72b-42b8-b7bf-8616f01f9a87" />
 
