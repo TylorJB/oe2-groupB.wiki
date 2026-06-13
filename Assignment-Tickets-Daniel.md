@@ -164,15 +164,11 @@ define service {
 
 ### Before
 
-Insert screenshots showing:
-
 - No brute-force monitoring service present in Nagios
 <img width="643" height="157" alt="image" src="https://github.com/user-attachments/assets/5649678a-80cf-449e-831d-d82c8aab33c4" />
 
 
 ### After
-
-Insert screenshots showing:
 
 - Successful plugin execution
 <img width="707" height="665" alt="image" src="https://github.com/user-attachments/assets/c90ac3e5-6619-447d-9d2d-d0c48b1b95cc" />
@@ -223,7 +219,7 @@ Insert screenshots showing:
 
 ## Time Taken
 
-**Approximate Time:** Three hours
+**Approximate Time:** Four hours
 
 ---
 
