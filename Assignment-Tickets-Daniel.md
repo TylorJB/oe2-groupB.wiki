@@ -671,3 +671,17 @@ The issue was identified as unrelated to the security update implementation and 
 This task reinforced the benefits of infrastructure-as-code and centralized configuration management. Puppet enabled consistent deployment of configuration changes across multiple systems while ensuring repeatable and idempotent operation.
 
 The implementation demonstrated how automated update management can reduce administrative overhead and improve security posture by ensuring package repositories remain current. Additionally, integrating the module within the existing `common` Puppet class simplified deployment and future maintenance.
+
+# 114: TICKET: A2T5: SERVER UPTIME & SERVICE CONTINUITY
+
+## Access denied for user 'nagios'@'localhost' (using password: YES) 
+
+<img width="742" height="481" alt="image" src="https://github.com/user-attachments/assets/5e88116c-678b-46da-9ee6-87bc5b19627f" />
+
+MariaDB does not contain any nagios user with localhost.
+
+Add new nagios user.
+<img width="737" height="435" alt="image" src="https://github.com/user-attachments/assets/b64d5b5a-0358-462f-9cba-3866aa6c759c" />
+
+Tests now passing
+<img width="701" height="851" alt="image" src="https://github.com/user-attachments/assets/74bced9a-3c01-4a7a-86b1-14cda61e66d3" />
