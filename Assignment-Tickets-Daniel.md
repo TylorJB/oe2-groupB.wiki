@@ -678,9 +678,9 @@ The implementation demonstrated how automated update management can reduce admin
 
 <img width="742" height="481" alt="image" src="https://github.com/user-attachments/assets/5e88116c-678b-46da-9ee6-87bc5b19627f" />
 
-MariaDB does not contain any nagios user with localhost.
+MariaDB does not contain any Nagios user with localhost.
 
-Add new nagios user.
+Add a new Nagios user.
 
 <img width="737" height="435" alt="image" src="https://github.com/user-attachments/assets/b64d5b5a-0358-462f-9cba-3866aa6c759c" />
 
@@ -688,3 +688,21 @@ Tests now passing
 
 <img width="701" height="851" alt="image" src="https://github.com/user-attachments/assets/74bced9a-3c01-4a7a-86b1-14cda61e66d3" />
 
+## Unconfigured Swap Files
+
+Nagios has been throwing many critical error warnings due to the swap file not being configured on each server. As recommended by Taylor in a previous assessment ticket I will add a 2G swap file so the server can still operate safely when the RAM is at maximum capacity.
+<img width="1101" height="818" alt="image" src="https://github.com/user-attachments/assets/1a9b43ed-1224-4767-8948-1cead4a8db42" />
+
+Add a swap file
+```bash
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
+
+Verify the swap files size is 2G
+```bash
+free -h
+```
+<img width="796" height="112" alt="image" src="https://github.com/user-attachments/assets/6d3cc9f6-c252-4cea-b8d2-2026242f08fd" />
