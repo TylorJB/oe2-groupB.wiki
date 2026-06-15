@@ -100,4 +100,15 @@ Successfull password Change
 
 <img width="1602" height="597" alt="image" src="https://github.com/user-attachments/assets/4e6c7863-fe72-49f9-bebf-eb0b35901b2c" />
 
+# TICKET-A2T7: Help Recover My Data and Password
 
+CHecking for user: 
+
+<img width="802" height="90" alt="image" src="https://github.com/user-attachments/assets/c80850b3-2c8f-4129-a66f-0db007dcc26b" />
+
+The user directory doesn't even exist yet - OwnCloud only creates it on first login. So ocuser01 has never logged in since we created the account.
+This means the data they're claiming to have lost was never on this OwnCloud instance. They may be confusing it with a different system or the data never got migrated over
+
+<img width="803" height="187" alt="image" src="https://github.com/user-attachments/assets/6371e010-0a41-490c-af64-23cea1b18b05" />
+
+<img width="992" height="362" alt="image" src="https://github.com/user-attachments/assets/fa72a6ab-602d-4453-b68c-ac20a4acaaef" />
