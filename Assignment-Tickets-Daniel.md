@@ -319,6 +319,370 @@ https://request.op-bit.nz/Ticket/Display.html?id=104
 - Linux SSH Logging Documentation
 - Course Ticket #104: SSH Brute-Force Detection for Centralized Logs
 
-#temp
-<img width="1171" height="79" alt="image" src="https://github.com/user-attachments/assets/434d5501-2e08-4c02-9665-f7248893027e" />
-<img width="1182" height="324" alt="image" src="https://github.com/user-attachments/assets/6bfeb193-32b0-4dcd-93c6-66edb28bab81" />
+# 2.X Automated Security Updates Using Puppet
+
+## 2.X.1 Ticket Subject
+
+### Ticket Number/ID
+TICKET-A2T6
+
+### Ticket Time Stamp
+8 June 2026
+
+### Task Description
+
+Develop, deploy, and test a Puppet module that automatically executes `apt-get update` every 48 hours on all four Ubuntu 22.04 servers. Update logs must be written to `/var/log/system_updates/` and the solution must demonstrate idempotent behaviour.
+
+### Date Resolved
+15 June 2026
+
+### Correspondence with Requestor
+
+The request was received from the Operations Manager to reduce exposure to known vulnerabilities by automating package repository updates across the managed infrastructure. The implementation was completed using Puppet configuration management and deployed to all managed hosts.
+
+### Time Taken
+
+Approximately 2–3 hours including module development, testing, deployment, troubleshooting, validation, and documentation.
+
+---
+
+## 2.X.2 Implementation Overview
+
+A custom Puppet module named `system_updates` was developed and deployed through the existing Puppet infrastructure.
+
+The module performs the following actions:
+
+1. Creates the directory `/var/log/system_updates`.
+2. Deploys the update script `/usr/local/bin/system_update.sh`.
+3. Creates a scheduled cron job managed by Puppet.
+4. Stores update output in timestamped log files.
+5. Ensures consistent deployment across all managed servers.
+
+### Module Structure
+
+```text
+system_updates/
+├── manifests/
+│   └── init.pp
+├── files/
+│   └── update.sh
+└── metadata.json
+```
+
+### Puppet Manifest
+
+The Puppet manifest manages the update directory, update script, and cron job.
+
+**Screenshot:** `screenshots/system_updates_initpp.png`
+
+### Update Script
+
+The update script executes `apt-get update` and writes output to timestamped log files stored in `/var/log/system_updates`.
+
+**Screenshot:** `screenshots/system_updates_script.png`
+
+---
+
+## 2.X.3 Deployment Process
+
+### Step 1 – Module Creation
+
+A custom Puppet module was created within the production environment and configured with the required directory structure.
+
+### Step 2 – Script Deployment
+
+The update script was added to the module's files directory and configured to be deployed automatically to:
+
+```text
+/usr/local/bin/system_update.sh
+```
+
+### Step 3 – Scheduled Task Creation
+
+A Puppet-managed cron resource was configured to execute the update script automatically every second day.
+
+Generated cron entry:
+
+```text
+0 0 */2 * * /usr/local/bin/system_update.sh
+```
+
+### Step 4 – Integration with Existing Configuration
+
+The module was integrated into the existing `common` Puppet class, ensuring automatic deployment to all managed hosts without requiring duplicate configuration in individual node definitions.
+
+### Step 5 – Agent Deployment
+
+Puppet agents were executed on all managed hosts:
+
+```bash
+sudo puppet agent -t
+```
+
+This retrieved the updated catalog and deployed the new configuration.
+
+---
+
+## 2.X.4 Before and After Evidence
+
+### Before Implementation
+
+The system had no automated package repository update mechanism.
+
+Evidence:
+
+```bash
+sudo crontab -l
+```
+
+No update automation existed.
+
+**Screenshot:** `screenshots/before_cron.png`
+
+### After Implementation
+
+The Puppet-managed cron entry was successfully installed:
+
+```text
+# Puppet Name: system_update
+0 0 */2 * * /usr/local/bin/system_update.sh
+```
+
+**Screenshot:** `screenshots/after_cron.png`
+
+---
+
+### Directory Creation Verification
+
+Evidence:
+
+```bash
+ls -ld /var/log/system_updates
+```
+
+Output confirmed successful creation of the logging directory.
+
+**Screenshot:** `screenshots/log_directory_created.png`
+
+---
+
+### Script Deployment Verification
+
+Evidence:
+
+```bash
+ls -l /usr/local/bin/system_update.sh
+```
+
+Output confirmed the script was deployed with executable permissions.
+
+**Screenshot:** `screenshots/script_permissions.png`
+
+---
+
+### Log Generation Verification
+
+The update script was executed manually to validate functionality.
+
+Command:
+
+```bash
+sudo /usr/local/bin/system_update.sh
+```
+
+Evidence:
+
+```bash
+ls -l /var/log/system_updates
+```
+
+A timestamped log file was successfully generated.
+
+**Screenshot:** `screenshots/update_log_created.png`
+
+---
+
+## 2.X.5 Testing and Validation
+
+### Validation Test 1 – Puppet Module Application
+
+Command:
+
+```bash
+sudo puppet apply -e "include system_updates"
+```
+
+Result:
+
+- Directory created successfully.
+- Script deployed successfully.
+- Cron job created successfully.
+
+**Status:** PASS
+
+---
+
+### Validation Test 2 – Idempotency
+
+Command:
+
+```bash
+sudo puppet agent -t
+```
+
+Executed a second time after deployment.
+
+Result:
+
+No resources were modified during subsequent executions.
+
+**Status:** PASS
+
+---
+
+### Validation Test 3 – Cron Job Verification
+
+Command:
+
+```bash
+sudo crontab -l
+```
+
+Result:
+
+Cron entry existed and was managed by Puppet.
+
+**Status:** PASS
+
+---
+
+### Validation Test 4 – Log Creation
+
+Command:
+
+```bash
+sudo /usr/local/bin/system_update.sh
+```
+
+Result:
+
+Log file successfully written to:
+
+```text
+/var/log/system_updates/
+```
+
+**Status:** PASS
+
+---
+
+### Validation Test 5 – Multi-Server Deployment
+
+Validation was performed on:
+
+- mgmt-b
+- app-b
+- db-b
+- backup-b
+
+Each server contained:
+
+- `/var/log/system_updates`
+- `/usr/local/bin/system_update.sh`
+- Puppet-managed cron entry
+
+**Status:** PASS
+
+---
+
+## 2.X.6 Tools and Systems Used
+
+### Configuration Management
+
+- Puppet
+
+### Operating System
+
+- Ubuntu Server 22.04 LTS
+
+### Scheduling
+
+- Cron
+
+### Package Management
+
+- APT
+
+### Administrative Tools
+
+- SSH
+- Nano
+- Bash
+
+---
+
+## 2.X.7 Challenges Faced
+
+### Invalid Puppet Cron Parameter
+
+**Issue**
+
+The initial manifest used the unsupported parameter:
+
+```puppet
+day => '*/2'
+```
+
+**Result**
+
+Puppet compilation failed.
+
+**Resolution**
+
+The parameter was replaced with:
+
+```puppet
+monthday => '*/2'
+```
+
+---
+
+### Missing Puppet Module Generation Command
+
+**Issue**
+
+The command:
+
+```bash
+puppet module generate
+```
+
+was unavailable in the environment.
+
+**Resolution**
+
+The module structure was created manually using directories and configuration files.
+
+---
+
+### Unrelated Nagios Configuration Errors
+
+**Issue**
+
+While deploying to application servers, Puppet reported errors related to Nagios configuration files.
+
+**Impact**
+
+Did not affect deployment of the `system_updates` module.
+
+**Resolution**
+
+The issue was identified as unrelated to the security update implementation and documented separately.
+
+---
+
+## 2.X.8 Lessons Learned
+
+This task reinforced the benefits of infrastructure-as-code and centralized configuration management. Puppet enabled consistent deployment of configuration changes across multiple systems while ensuring repeatable and idempotent operation.
+
+The implementation demonstrated how automated update management can reduce administrative overhead and improve security posture by ensuring package repositories remain current. Additionally, integrating the module within the existing `common` Puppet class simplified deployment and future maintenance.
