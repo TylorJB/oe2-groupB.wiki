@@ -85,4 +85,10 @@ shell script
 All 20 users craeted
 <img width="925" height="957" alt="image" src="https://github.com/user-attachments/assets/8937c85e-9160-444f-86d0-325030b9574b" />
 
+# Please help reset my password 
+
+<img width="811" height="103" alt="image" src="https://github.com/user-attachments/assets/13c303b1-6c22-46d2-a72c-d49b24ec617e" />
+
+New password: 
+NoLookupHidden495@
 
