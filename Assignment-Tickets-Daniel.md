@@ -318,3 +318,7 @@ https://request.op-bit.nz/Ticket/Display.html?id=104
 - Nagios Plugin Development Guidelines
 - Linux SSH Logging Documentation
 - Course Ticket #104: SSH Brute-Force Detection for Centralized Logs
+
+#temp
+<img width="1171" height="79" alt="image" src="https://github.com/user-attachments/assets/434d5501-2e08-4c02-9665-f7248893027e" />
+<img width="1182" height="324" alt="image" src="https://github.com/user-attachments/assets/6bfeb193-32b0-4dcd-93c6-66edb28bab81" />
