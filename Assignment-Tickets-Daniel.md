@@ -338,11 +338,11 @@ Develop, deploy, and test a Puppet module that automatically executes `apt-get u
 
 ### Correspondence with Requestor
 
-The request was received from the Operations Manager to reduce exposure to known vulnerabilities by automating package repository updates across the managed infrastructure. The implementation was completed using Puppet configuration management and deployed to all managed hosts.
+https://request.op-bit.nz/Ticket/Display.html?id=125&results=2f6ab7443e584307d84a77cc84a6ec7a
 
 ### Time Taken
 
-Approximately 2–3 hours including module development, testing, deployment, troubleshooting, validation, and documentation.
+Approximately 2 hours including module development, testing, deployment, troubleshooting, validation, and documentation.
 
 ---
 
@@ -373,13 +373,13 @@ system_updates/
 
 The Puppet manifest manages the update directory, update script, and cron job.
 
-**Screenshot:** `screenshots/system_updates_initpp.png`
+<img width="621" height="547" alt="image" src="https://github.com/user-attachments/assets/150aa948-6436-4b34-8b8a-3b91e1e5d517" />
 
 ### Update Script
 
 The update script executes `apt-get update` and writes output to timestamped log files stored in `/var/log/system_updates`.
 
-**Screenshot:** `screenshots/system_updates_script.png`
+<img width="524" height="187" alt="image" src="https://github.com/user-attachments/assets/7efdc195-c93e-4093-b74c-05d754f716bb" />
 
 ---
 
@@ -435,20 +435,11 @@ Evidence:
 sudo crontab -l
 ```
 
-No update automation existed.
-
-**Screenshot:** `screenshots/before_cron.png`
-
 ### After Implementation
 
 The Puppet-managed cron entry was successfully installed:
 
-```text
-# Puppet Name: system_update
-0 0 */2 * * /usr/local/bin/system_update.sh
-```
-
-**Screenshot:** `screenshots/after_cron.png`
+<img width="772" height="198" alt="image" src="https://github.com/user-attachments/assets/89baa90c-ea37-4929-8f29-1e71765b2ed6" />
 
 ---
 
@@ -462,7 +453,7 @@ ls -ld /var/log/system_updates
 
 Output confirmed successful creation of the logging directory.
 
-**Screenshot:** `screenshots/log_directory_created.png`
+<img width="911" height="430" alt="image" src="https://github.com/user-attachments/assets/df1e99a2-e655-4f22-abde-093836cc1250" />
 
 ---
 
@@ -470,13 +461,7 @@ Output confirmed successful creation of the logging directory.
 
 Evidence:
 
-```bash
-ls -l /usr/local/bin/system_update.sh
-```
-
-Output confirmed the script was deployed with executable permissions.
-
-**Screenshot:** `screenshots/script_permissions.png`
+<img width="669" height="64" alt="image" src="https://github.com/user-attachments/assets/fb947d2b-f635-4461-bfa3-01466b5ce7c4" />
 
 ---
 
@@ -498,7 +483,7 @@ ls -l /var/log/system_updates
 
 A timestamped log file was successfully generated.
 
-**Screenshot:** `screenshots/update_log_created.png`
+<img width="683" height="118" alt="image" src="https://github.com/user-attachments/assets/4a52bc0c-2292-45c9-9672-61177e42caa7" />
 
 ---
 
