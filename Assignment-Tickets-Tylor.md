@@ -63,4 +63,26 @@ Expires: Sep 6 2026
 <img width="797" height="846" alt="image" src="https://github.com/user-attachments/assets/a2d144ef-1ea4-41b7-a379-7f80a21e2311" />
 
 
-# TICKET-A2T2: Automate OwnCloud User Account Provisioning via Puppet](https://request.op-bit.nz/Ticket/Display.html?id=92)
+# TICKET-A2T2: Automate OwnCloud User Account Provisioning via Puppet
+
+The module directory structure
+<img width="905" height="122" alt="image" src="https://github.com/user-attachments/assets/cdc1fde7-97f5-4517-bd52-4f5efdfaca2a" />
+
+init.pp
+
+<img width="930" height="122" alt="image" src="https://github.com/user-attachments/assets/671fcd24-eb77-4f21-bb51-4599a21c2e90" />
+
+config.pp
+
+<img width="922" height="947" alt="image" src="https://github.com/user-attachments/assets/a0aee8e0-8df0-4718-b3ab-714a7444e5cd" />
+
+shell script
+
+<img width="1200" height="943" alt="image" src="https://github.com/user-attachments/assets/03eba620-91f7-4c04-be9a-4957db8d4ea5" />
+
+<img width="1485" height="497" alt="image" src="https://github.com/user-attachments/assets/7c33edff-edba-4c1c-a828-e78104e27481" />
+
+All 20 users craeted
+<img width="925" height="957" alt="image" src="https://github.com/user-attachments/assets/8937c85e-9160-444f-86d0-325030b9574b" />
+
+
