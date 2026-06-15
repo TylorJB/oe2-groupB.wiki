@@ -681,7 +681,10 @@ The implementation demonstrated how automated update management can reduce admin
 MariaDB does not contain any nagios user with localhost.
 
 Add new nagios user.
+
 <img width="737" height="435" alt="image" src="https://github.com/user-attachments/assets/b64d5b5a-0358-462f-9cba-3866aa6c759c" />
 
 Tests now passing
+
 <img width="701" height="851" alt="image" src="https://github.com/user-attachments/assets/74bced9a-3c01-4a7a-86b1-14cda61e66d3" />
+
