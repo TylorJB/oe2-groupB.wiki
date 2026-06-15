@@ -92,3 +92,12 @@ All 20 users craeted
 New password: 
 NoLookupHidden495@
 
+<img width="607" height="643" alt="image" src="https://github.com/user-attachments/assets/9869ffbb-c545-4c15-ab1b-62d8ea6d4d35" />
+
+<img width="607" height="643" alt="image" src="https://github.com/user-attachments/assets/63b1c4af-3a8c-40b4-92ee-5fc95d55346b" />
+
+Successfull password Change
+
+<img width="1602" height="597" alt="image" src="https://github.com/user-attachments/assets/4e6c7863-fe72-49f9-bebf-eb0b35901b2c" />
+
+
