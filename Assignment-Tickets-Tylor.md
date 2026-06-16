@@ -112,3 +112,14 @@ This means the data they're claiming to have lost was never on this OwnCloud ins
 <img width="803" height="187" alt="image" src="https://github.com/user-attachments/assets/6371e010-0a41-490c-af64-23cea1b18b05" />
 
 <img width="992" height="362" alt="image" src="https://github.com/user-attachments/assets/fa72a6ab-602d-4453-b68c-ac20a4acaaef" />
+
+
+# TICKET-A2T8: Urgent Data Recovery Request – ownCloud Users
+
+Checking what backup script actually does:
+
+<img width="1096" height="217" alt="image" src="https://github.com/user-attachments/assets/187112a6-2f17-478d-a0bf-e38da0c6e6e2" />
+
+<img width="1108" height="468" alt="image" src="https://github.com/user-attachments/assets/33260810-7b44-4528-bbb4-d884303cb392" />
+
+
