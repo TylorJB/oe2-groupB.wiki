@@ -706,3 +706,11 @@ Verify the swap files size is 2G
 free -h
 ```
 <img width="796" height="112" alt="image" src="https://github.com/user-attachments/assets/6d3cc9f6-c252-4cea-b8d2-2026242f08fd" />
+
+## Memory Usage Check Failing
+
+The plugin was missing from other hosts, so I contacted Taylor on the lab surrounding this test, and he gave me this to install the plugin
+
+```bash
+sudo wget -O /usr/lib/nagios/plugins/check_mem.pl https://raw.githubusercontent.com/justintime/nagios-plugins/master/check_mem/check_mem.pl && sudo chmod +x /usr/lib/nagios/plugins/check_mem.pl && sudo systemctl restart nagios-nrpe-server
+```
