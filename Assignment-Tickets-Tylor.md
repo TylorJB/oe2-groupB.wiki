@@ -1,9 +1,8 @@
 # 109: TICKET-A2T4
 
-
-**Ticket ID:** 109
-**Reference:** A2T4
-**Priority:** NORMAL
+**Ticket ID:** 109<br>
+**Reference:** A2T4<br>
+**Priority:** NORMAL<br>
 **Status:** Resolved
 
 Validate the backup and recovery process across the group-b infrastructure and conduct performance testing of the recovery procedure under simulated failure conditions.
