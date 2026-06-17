@@ -5,7 +5,7 @@
 **Ticket ID:** 104  
 **Priority:** HIGH  
 **Date Received:** 1 June 2026  
-**Date Resolved:** [Date Completed]
+**Date Resolved:** 11/06/26
 
 ### Task Description
 
