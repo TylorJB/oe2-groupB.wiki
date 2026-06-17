@@ -158,6 +158,7 @@ Verify Certificate Chain
 ```
 openssl s_client -connect owncloud-b.op-bit.nz:443 </dev/null
 ```
+<img width="751" height="860" alt="image" src="https://github.com/user-attachments/assets/ff2d3f48-5150-4ece-8c96-09c78c841ebd" />
 
 [SCREENSHOT: certificate chain output, Verify return code: 0 (ok)]
 
@@ -195,7 +196,7 @@ Auto-renewal: Configured by Certbot
 
 
 
-<img width="751" height="860" alt="image" src="https://github.com/user-attachments/assets/ff2d3f48-5150-4ece-8c96-09c78c841ebd" />
+
 
 <img width="938" height="573" alt="image" src="https://github.com/user-attachments/assets/394c6488-6d32-489c-8d05-84a07438d3fd" />
 
