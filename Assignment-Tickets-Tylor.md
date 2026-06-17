@@ -43,7 +43,27 @@ Restore completed successfully, confirming the backup and recovery pathway funct
 
 # 114: TICKET: A2T5: SERVER UPTIME & SERVICE CONTINUITY
 
-showing /dev/root 29G 29G 0 100%
+**Ticket ID:** 114
+**Reference:** A2T5
+**Priority:** HIGH
+**Date Resolved:** 8 June 2026
+
+Investigate and resolve a disk space exhaustion issue on app-b that was threatening server uptime and service continuity for OwnCloud.
+
+Investigation
+
+Assess Disk Usage
+
+The root filesystem was checked and found at full capacity:
+
+```
+df -h
+```
+
+```
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   29G     0 100% /
+```
 
 <img width="612" height="220" alt="image" src="https://github.com/user-attachments/assets/0e38e53a-98c4-4722-b3d7-5b70dea64fd8" />
 
