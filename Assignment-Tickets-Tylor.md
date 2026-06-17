@@ -43,9 +43,10 @@ Restore completed successfully, confirming the backup and recovery pathway funct
 
 # 114: TICKET: A2T5: SERVER UPTIME & SERVICE CONTINUITY
 
-**Ticket ID:** 114
-**Reference:** A2T5
-**Priority:** HIGH
+
+**Ticket ID:** 114<br>
+**Reference:** A2T5<br>
+**Priority:** HIGH<br>
 **Date Resolved:** 8 June 2026
 
 Investigate and resolve a disk space exhaustion issue on app-b that was threatening server uptime and service continuity for OwnCloud.
