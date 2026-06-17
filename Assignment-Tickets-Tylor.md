@@ -1,13 +1,16 @@
 # 109: TICKET-A2T4
 
-Validate the backup and recovery process across the group-b infrastructure and conduct performance testing of the recovery procedure under simulated failure conditions.
-
-Full report: [TICKET-A2T4_Backup_Validation_FINAL.docx](https://github.com/TylorJB/oe2-groupB/blob/main/TICKET-A2T4_Backup_Validation_FINAL.docx)
 
 **Ticket ID:** 109
 **Reference:** A2T4
 **Priority:** NORMAL
 **Status:** Resolved
+
+Validate the backup and recovery process across the group-b infrastructure and conduct performance testing of the recovery procedure under simulated failure conditions.
+
+Full report: [TICKET-A2T4_Backup_Validation_FINAL.docx](https://github.com/TylorJB/oe2-groupB/blob/main/TICKET-A2T4_Backup_Validation_FINAL.docx)
+
+Simulate Service Failure
 
 The Nagios configuration directory was renamed to force a service failure and observe recovery behaviour:
 
@@ -17,8 +20,23 @@ sudo systemctl restart nagios4
 sudo systemctl status nagios4
 ```
 
-COMPLETE WORD DOC:
-https://github.com/TylorJB/oe2-groupB/blob/main/TICKET-A2T4_Backup_Validation_FINAL.docx
+The service failed as expected, confirming the dependency on the config directory:
+
+```
+nagios4.service: Main process exited, code=exited, status=254/n/a
+nagios4.service: Failed with result 'exit-code'.
+```
+
+Validate Recovery via Backup Restore
+
+An rsync restore test was performed, pulling the Nagios configuration backup from backup-b:
+
+```
+sudo rsync -avz /home/backupagent/mgmt-b/nagios/current/conf.d/ group-b@mgmt-b.oe2.org.nz:/tmp/nagios-restore/
+```
+
+Restore completed successfully, confirming the backup and recovery pathway functions correctly.
+
 
 <img width="938" height="524" alt="image" src="https://github.com/user-attachments/assets/83fc7482-967a-4510-8283-94d20a7beef2" />
 
