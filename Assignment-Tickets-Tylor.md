@@ -182,7 +182,10 @@ Certificate type: Let's Encrypt<br>
 Expires: 2026-09-06<br>
 Auto-renewal: Configured by Certbot
 
-[SCREENSHOT: browser showing "Connection is secure" on OwnCloud login page]
+[SCREENSHOT: browser showing "Connection is secure" on OwnCloud login pag# Resolution
+
+<img width="797" height="846" alt="image" src="https://github.com/user-attachments/assets/a2d144ef-1ea4-41b7-a379-7f80a21e2311" />
+
 
 ---
 
