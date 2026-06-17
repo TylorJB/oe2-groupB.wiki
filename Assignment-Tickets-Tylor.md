@@ -105,6 +105,87 @@ Disk usage dropped from 100% to 9%, restoring service continuity.
 
 # TICKET-A2T1: Secure OwnCloud with HTTPS (SSL/TLS Encryption)
 
+**Reference:** A2T1<br>
+**Priority:** NORMAL<br>
+**Status:** Resolved
+
+Task Description
+
+Secure the OwnCloud platform on app-b with HTTPS using SSL/TLS encryption to protect data in transit between clients and the server.
+
+Investigation
+
+Issue Certificate
+
+```
+sudo certbot --apache -d owncloud-b.op-bit.nz
+```
+
+[SCREENSHOT: certbot output requesting email and registering account]
+
+<img width="707" height="178" alt="image" src="https://github.com/user-attachments/assets/3fdb531e-5640-42c6-a376-289b99f6c470" />
+
+```
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/owncloud-b.op-bit.nz/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/owncloud-b.op-bit.nz/privkey.pem
+This certificate expires on 2026-09-06.
+```
+
+[SCREENSHOT: certbot success output, certificate deployed, HTTPS enabled]
+
+<img width="932" height="418" alt="image" src="https://github.com/user-attachments/assets/08e42573-ff26-496a-98b3-1d8988c8016c" />
+
+## Harden TLS Configuration
+
+The Apache virtual host was updated to disable outdated TLS versions and enforce HSTS:
+
+```
+# Disable TLS 1.0 and 1.1
+SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1
+SSLCipherSuite HIGH:!aNULL:!MD5
+
+# HSTS - force HTTPS for 1 year
+Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+```
+
+[SCREENSHOT: owncloud-le-ssl.conf nano view showing full virtual host config]
+
+<img width="871" height="761" alt="image" src="https://github.com/user-attachments/assets/4bf3dc84-2621-4cfb-9b1e-b3f44547e1ac" />
+
+Verify Certificate Chain
+
+```
+openssl s_client -connect owncloud-b.op-bit.nz:443 </dev/null
+```
+
+[SCREENSHOT: certificate chain output, Verify return code: 0 (ok)]
+
+<img width="885" height="635" alt="image" src="https://github.com/user-attachments/assets/facefa3f-8616-4b75-b04e-b0a14ebae323" />
+
+```
+Verify return code: 0 (ok)
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+```
+
+## Confirm Auto-Renewal
+
+```
+sudo certbot renew --dry-run
+```
+
+[SCREENSHOT: certbot dry-run output, all simulated renewals succeeded]
+
+# Resolution
+
+Certificate type: Let's Encrypt<br>
+Expires: 2026-09-06<br>
+Auto-renewal: Configured by Certbot
+
+[SCREENSHOT: browser showing "Connection is secure" on OwnCloud login page]
+
+---
+
 Certificate type: Let's Encrypt
 Expires: 2026-09-06
 Auto-renewal: Already set up by certbot
