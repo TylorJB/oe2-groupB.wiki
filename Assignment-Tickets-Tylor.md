@@ -1,6 +1,11 @@
 # 109: TICKET-A2T4
 Backup and Recovery Validation and Performance Testing
 
+**Ticket ID:** 109
+**Reference:** A2T4
+**Priority:** NORMAL
+**Status:** Resolved
+
 COMPLETE WORD DOC:
 https://github.com/TylorJB/oe2-groupB/blob/main/TICKET-A2T4_Backup_Validation_FINAL.docx
 
