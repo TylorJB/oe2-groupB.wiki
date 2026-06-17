@@ -189,22 +189,8 @@ Auto-renewal: Configured by Certbot
 
 ---
 
-Certificate type: Let's Encrypt
-Expires: 2026-09-06
-Auto-renewal: Already set up by certbot
-<img width="707" height="178" alt="image" src="https://github.com/user-attachments/assets/3fdb531e-5640-42c6-a376-289b99f6c470" />
 
 
-<img width="932" height="418" alt="image" src="https://github.com/user-attachments/assets/08e42573-ff26-496a-98b3-1d8988c8016c" />
-
-<img width="871" height="761" alt="image" src="https://github.com/user-attachments/assets/4bf3dc84-2621-4cfb-9b1e-b3f44547e1ac" />
-
-Verification: OK — certificate is valid and trusted
-TLSv1.3 — modern TLS only, 1.0 and 1.1 disabled
-Issuer: Let's Encrypt
-Expires: Sep 6 2026
-
-<img width="885" height="635" alt="image" src="https://github.com/user-attachments/assets/facefa3f-8616-4b75-b04e-b0a14ebae323" />
 
 
 <img width="751" height="860" alt="image" src="https://github.com/user-attachments/assets/ff2d3f48-5150-4ece-8c96-09c78c841ebd" />
@@ -220,7 +206,7 @@ Expires: Sep 6 2026
 <img width="775" height="301" alt="image" src="https://github.com/user-attachments/assets/bc5062f5-46e3-49dd-9d26-43dcf16d8419" />
 
 
-<img width="797" height="846" alt="image" src="https://github.com/user-attachments/assets/a2d144ef-1ea4-41b7-a379-7f80a21e2311" />
+
 
 
 # TICKET-A2T2: Automate OwnCloud User Account Provisioning via Puppet
