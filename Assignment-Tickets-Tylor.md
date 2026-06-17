@@ -1,10 +1,21 @@
 # 109: TICKET-A2T4
-Backup and Recovery Validation and Performance Testing
+
+Validate the backup and recovery process across the group-b infrastructure and conduct performance testing of the recovery procedure under simulated failure conditions.
+
+Full report: [TICKET-A2T4_Backup_Validation_FINAL.docx](https://github.com/TylorJB/oe2-groupB/blob/main/TICKET-A2T4_Backup_Validation_FINAL.docx)
 
 **Ticket ID:** 109
 **Reference:** A2T4
 **Priority:** NORMAL
 **Status:** Resolved
+
+The Nagios configuration directory was renamed to force a service failure and observe recovery behaviour:
+
+```
+sudo mv /etc/nagios4/conf.d /etc/nagios4/conf.d.broken
+sudo systemctl restart nagios4
+sudo systemctl status nagios4
+```
 
 COMPLETE WORD DOC:
 https://github.com/TylorJB/oe2-groupB/blob/main/TICKET-A2T4_Backup_Validation_FINAL.docx
