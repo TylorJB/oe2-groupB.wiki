@@ -176,6 +176,8 @@ sudo certbot renew --dry-run
 
 [SCREENSHOT: certbot dry-run output, all simulated renewals succeeded]
 
+<img width="775" height="301" alt="image" src="https://github.com/user-attachments/assets/bc5062f5-46e3-49dd-9d26-43dcf16d8419" />
+
 # Resolution
 
 Certificate type: Let's Encrypt<br>
@@ -203,7 +205,7 @@ Auto-renewal: Configured by Certbot
 <img width="515" height="207" alt="image" src="https://github.com/user-attachments/assets/4420ba3f-8528-4664-aec2-f54c0ab2dfff" />
 <img width="515" height="207" alt="image" src="https://github.com/user-attachments/assets/6eaddd61-6407-4b36-854b-06e615a72f0e" />
 
-<img width="775" height="301" alt="image" src="https://github.com/user-attachments/assets/bc5062f5-46e3-49dd-9d26-43dcf16d8419" />
+
 
 
 
