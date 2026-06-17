@@ -193,22 +193,9 @@ Auto-renewal: Configured by Certbot
 ---
 
 
-
-
-
-
-
 <img width="938" height="573" alt="image" src="https://github.com/user-attachments/assets/394c6488-6d32-489c-8d05-84a07438d3fd" />
 
-<img width="1032" height="850" alt="image" src="https://github.com/user-attachments/assets/88abe332-3281-4673-aba6-fffbc2fe91ab" />
-
-
 <img width="515" height="207" alt="image" src="https://github.com/user-attachments/assets/4420ba3f-8528-4664-aec2-f54c0ab2dfff" />
-<img width="515" height="207" alt="image" src="https://github.com/user-attachments/assets/6eaddd61-6407-4b36-854b-06e615a72f0e" />
-
-
-
-
 
 
 
