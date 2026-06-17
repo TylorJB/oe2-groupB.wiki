@@ -67,18 +67,40 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 <img width="612" height="220" alt="image" src="https://github.com/user-attachments/assets/0e38e53a-98c4-4722-b3d7-5b70dea64fd8" />
 
-showing the 26G of 100MB .bin files
+The root filesystem was found at full capacity, 29G used of 29G total.
+
+# Locate the Source
+
+```
+ls -lh /var/tmp/diskbomb/ | head -20
+```
+
+[SCREENSHOT: directory listing showing dozens of 100MB .bin files]
 
 <img width="557" height="421" alt="image" src="https://github.com/user-attachments/assets/a9f1d4c3-c666-4cfd-aa8c-186690968fc1" />
 
- showing 26G
+```
+du -sh /var/tmp/diskbomb/
+```
+
 
 <img width="407" height="51" alt="image" src="https://github.com/user-attachments/assets/db4f7a4d-8e10-441d-808c-f0dbb65a3183" />
 
-After Fix 
+Approximately 26G of 100MB binary files, all created on 8 June 2026 around 07:05.
+
+# Resolution
+
+The diskbomb directory and its contents were removed to reclaim disk space.
+
+```
+df -h /
+```
+
+[SCREENSHOT: df -h output after fix showing 2.5G used, 26G available, 9%]
 
 <img width="792" height="262" alt="image" src="https://github.com/user-attachments/assets/9092ee4d-5179-4a7a-8184-f55c31b46fee" />
 
+Disk usage dropped from 100% to 9%, restoring service continuity.
 
 # TICKET-A2T1: Secure OwnCloud with HTTPS (SSL/TLS Encryption)
 
